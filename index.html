@@ -1,0 +1,2657 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Відеоквіз: Українська Центральна Рада</title>
+
+  <!-- Favicon: Стилізована кінокамера -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23105666'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='%23B89F5D' stroke-width='2.5'/%3E%3Ccircle cx='21' cy='21' r='6' fill='%23F7F4D5'/%3E%3Ccircle cx='35' cy='21' r='6' fill='%23F7F4D5'/%3E%3Crect x='14' y='28' width='27' height='19' rx='4' fill='%23F7F4D5'/%3E%3Cpolygon points='41,33 52,27 52,48 41,42' fill='%23F7F4D5'/%3E%3C/svg%3E" />
+  <!-- Шрифти: Cormorant Garamond + Lora + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Палітра "Дипломатичний модерн" */
+      --bg-page: #105666;          /* Midnight green */
+      --bg-card-start: #D3E4E6;    /* Світлий петроль */
+      --bg-mandate: #F7F4D5;       /* Пергаментний беж для відкритих карток */
+      --bg-option: #FFFDF7;        /* Теплий білий для кнопок тесту */
+      --bg-option-hover: #E6F0F0;  /* Підсвітка кнопки при наведенні */
+
+      --line-olive: #A2B447;       /* Azeitona для лінії часу та прогресу */
+      --accent-fig: #556F30;       /* Fig Leaf для активних кнопок */
+      --accent-fig-hover: #425724;
+      --badge-brass: #EFE6C4;      /* Приглушена латунь для інформаційних бейджів */
+      --badge-petrol: #DCE7E9;     /* М'який петроль для бейджів */
+      --gold-border: #B89F5D;      /* Латунно-золотиста внутрішня рамка мандата */
+      --text-main: #0A3323;        /* Dark green основний текст */
+      --text-muted: #2B5243;
+
+      /* Контрастні кольори результатів тесту */
+      --correct-bg: #D4E6DC;
+      --correct-border: #1B5E43;
+      --correct-text: #0A3323;
+
+      --wrong-bg: #F5D6D6;
+      --wrong-border: #701414;
+      --wrong-text: #4D0B0B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(162, 180, 71, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(211, 228, 230, 0.07) 0%, transparent 50%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, .hero-title, .section-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.01em;
+    }
+
+    h2, h3, .card-title {
+      font-family: 'Lora', Georgia, serif;
+      font-variant-numeric: lining-nums;
+      letter-spacing: 0.01em;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Стиль урядового бланка / мандата доби УНР */
+    .mandate-card {
+      background-color: var(--bg-mandate);
+      color: var(--text-main);
+      border-radius: 12px;
+      position: relative;
+      box-shadow:
+        0 12px 30px rgba(4, 24, 29, 0.35),
+        0 2px 6px rgba(0, 0, 0, 0.15),
+        inset 0 0 0 4px var(--bg-mandate),
+        inset 0 0 0 5.5px rgba(184, 159, 93, 0.78);
+      border: 1px solid rgba(184, 159, 93, 0.7);
+    }
+
+    /* Верхня панель */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .era-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(247, 244, 213, 0.12);
+      border: 1px solid rgba(184, 159, 93, 0.65);
+      color: var(--bg-mandate);
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .top-actions-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-fig);
+      color: #FFFDF7;
+      border-color: rgba(184, 159, 93, 0.65);
+      box-shadow: 0 3px 10px rgba(10, 51, 35, 0.22);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-fig-hover);
+      transform: translateY(-1px);
+    }
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: default;
+      transform: none;
+    }
+    .btn-next-step {
+      background-color: var(--bg-page);
+      color: #FFFDF7;
+      border: 2px solid var(--gold-border);
+      box-shadow: 0 0 0 3px rgba(184, 159, 93, 0.35), 0 4px 12px rgba(4, 24, 29, 0.25);
+      letter-spacing: 0.01em;
+    }
+    .btn-next-step:hover {
+      background-color: #0b3f4b;
+      border-color: #d4b96e;
+      box-shadow: 0 0 0 4px rgba(184, 159, 93, 0.45), 0 6px 14px rgba(4, 24, 29, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background-color: var(--bg-mandate);
+      color: var(--text-main);
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    }
+    .btn-gold:hover { background-color: #fffbe6; transform: translateY(-1px); }
+
+    .btn-outline {
+      background: var(--bg-option);
+      color: var(--text-main);
+      border: 1.5px solid var(--accent-fig);
+    }
+    .btn-outline:hover { background: rgba(85, 111, 48, 0.12); }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 8px;
+      background: rgba(247, 244, 213, 0.14);
+      color: var(--bg-mandate);
+      border: 1px solid rgba(184, 159, 93, 0.55);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .btn-icon:hover { background: rgba(247, 244, 213, 0.26); }
+
+    .teacher-subtle-btn {
+      background: transparent;
+      border: none;
+      color: rgba(247, 244, 213, 0.45);
+      font-size: 0.74rem;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: color 0.2s ease;
+    }
+    .teacher-subtle-btn:hover { color: rgba(247, 244, 213, 0.9); }
+    .teacher-subtle-btn.active {
+      color: var(--line-olive);
+      font-weight: 700;
+    }
+
+    /* Навігація 4 блоків */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 760px) {
+      .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .nav-tab {
+      background-color: var(--bg-card-start);
+      color: var(--text-main);
+      border: 1.5px solid rgba(184, 159, 93, 0.65);
+      border-radius: 10px;
+      padding: 11px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(4, 24, 29, 0.22);
+    }
+    .nav-tab:hover:not(.locked) {
+      background-color: #e4eff1;
+      transform: translateY(-2px);
+    }
+    .nav-tab.active {
+      background-color: var(--bg-mandate);
+      border: 2px solid var(--gold-border);
+      box-shadow: 0 8px 20px rgba(4, 24, 29, 0.35), inset 0 0 0 2px rgba(184, 159, 93, 0.45);
+    }
+    .nav-tab.locked {
+      opacity: 0.76;
+      background-color: rgba(211, 228, 230, 0.55);
+      cursor: not-allowed;
+    }
+    .nav-tab.shake { animation: tabShake 0.35s ease-in-out; }
+    @keyframes tabShake {
+      0%, 100% { transform: translateX(0); }
+      25%, 75% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+    }
+
+    .nav-tab-num {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-fig);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-tab-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+    .nav-tab-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-tab-done {
+      color: var(--correct-border);
+      font-weight: 700;
+    }
+
+    /* Панель прогресу та керування швидкістю */
+    .status-bar {
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .badge-info {
+      background-color: var(--badge-brass);
+      color: var(--text-main);
+      border: 1px solid rgba(184, 159, 93, 0.75);
+      padding: 4px 11px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-variant-numeric: lining-nums;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .badge-petrol { background-color: var(--badge-petrol); }
+
+    .speed-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--badge-petrol);
+      padding: 3px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(184, 159, 93, 0.65);
+    }
+    .speed-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .speed-btn:hover { background: rgba(255, 253, 247, 0.7); }
+    .speed-btn.active {
+      background: var(--bg-page);
+      color: #FFFDF7;
+      border-color: var(--gold-border);
+    }
+
+    /* Контейнер відео */
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #061D22;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--gold-border);
+      box-shadow: 0 14px 34px rgba(4, 24, 29, 0.45);
+    }
+    .video-stage:fullscreen {
+      border-radius: 0;
+      border: none;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .player-slot {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: calc(100% - 16px);
+      display: none;
+    }
+    .player-slot.active { display: block; }
+    .player-slot iframe, .player-slot > div { width: 100%; height: 100%; }
+
+    .fs-btn {
+      position: absolute;
+      bottom: 24px;
+      right: 12px;
+      z-index: 40;
+      background: rgba(16, 86, 102, 0.92);
+      color: var(--bg-mandate);
+      border: 1px solid var(--gold-border);
+      border-radius: 7px;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      transition: background 0.2s;
+    }
+    .fs-btn:hover { background: var(--accent-fig); }
+
+    /* Шкала часу з мітками */
+    .timeline-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 16px;
+      background: rgba(10, 51, 35, 0.85);
+      border-top: 1px solid rgba(184, 159, 93, 0.55);
+      z-index: 25;
+    }
+    .timeline-progress {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-fig), var(--line-olive));
+      width: 0%;
+      transition: width 0.2s linear;
+    }
+    .marker {
+      position: absolute;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      background-color: var(--gold-border);
+      border: 2px solid var(--bg-mandate);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 28;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+    .marker:hover { transform: translate(-50%, -50%) scale(1.25); }
+    .marker.correct-marker { background-color: #2E8B57 !important; border-color: #FFFDF7 !important; }
+    .marker.incorrect-marker { background-color: #B22222 !important; border-color: #FFFDF7 !important; }
+    .marker.teacher-marker { box-shadow: 0 0 0 2px var(--line-olive); }
+    .marker.finish-marker {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      background-color: var(--badge-brass);
+      border: 2px solid var(--gold-border);
+      color: var(--bg-page);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+    .marker.finish-marker.done {
+      background-color: var(--accent-fig);
+      border-color: var(--gold-border);
+      color: var(--bg-mandate);
+    }
+    .marker.shake { animation: shake 0.32s ease-in-out; }
+    @keyframes shake {
+      0%, 100% { transform: translate(-50%, -50%); }
+      25%, 75% { transform: translate(-65%, -50%); }
+      50% { transform: translate(-35%, -50%); }
+    }
+
+    /* Оверлеї всередині відеоконтейнера */
+    .overlay-screen {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 32, 38, 0.88);
+      backdrop-filter: blur(3px);
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .overlay-screen.active { opacity: 1; visibility: visible; }
+    .overlay-screen.peeking-frame {
+      background: transparent !important;
+      backdrop-filter: none !important;
+      align-items: flex-end;
+      padding-bottom: 18px;      
+    }
+    .overlay-screen.peeking-frame .quiz-card {
+      pointer-events: auto;
+      max-width: 340px;
+      padding: 10px 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+    }
+    .overlay-screen.peeking-frame .quiz-card > *:not(.peek-restore-bar) {
+      display: none !important;
+    }
+    .peek-restore-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+    .overlay-screen.peeking-frame .peek-restore-bar {
+      display: flex;
+    }
+    .peek-btn {
+      background: var(--badge-brass);
+      color: var(--text-main);
+      border: 1px solid var(--gold-border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .peek-btn:hover { background: #e4d6a3; }
+
+    /* Картка всередині відео або підсумкового блоку */
+    .quiz-card {
+      padding: 22px 26px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 92%;
+      overflow-y: auto;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .quiz-card.centered { text-align: center; align-items: center; }
+    .quiz-card h2 {
+      font-size: clamp(1.15rem, 2.8vw, 1.48rem);
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+    .quiz-card p.q-text {
+      font-size: clamp(0.98rem, 2.3vw, 1.12rem);
+      color: var(--text-main);
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .source-quote {
+      display: block;
+      margin-top: 10px;
+      padding: 12px 16px;
+      background-color: var(--badge-brass);
+      border-left: 3.5px solid var(--gold-border);
+      border-radius: 0 8px 8px 0;
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+    .disclaimer-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      background: var(--badge-petrol);
+      padding: 10px 14px;
+      border-radius: 8px;
+      border-left: 3px solid var(--bg-page);
+    }
+
+    /* Варіанти відповідей (choice / multiChoice / boolean) */
+    .options-list { list-style: none; display: flex; flex-direction: column; gap: 8px; width: 100%; }
+    .options-list li {
+      background: var(--bg-option);
+      border: 1.5px solid rgba(85, 111, 48, 0.45);
+      color: var(--text-main);
+      padding: 11px 15px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .options-list li:hover { background: var(--bg-option-hover); border-color: var(--bg-page); }
+    .options-list li.selected {
+      background: var(--badge-brass);
+      border-color: var(--bg-page);
+      box-shadow: 0 0 0 2px rgba(16, 86, 102, 0.25);
+      font-weight: 600;
+    }
+    .options-list li.correct-opt {
+      background-color: var(--correct-bg) !important;
+      border-color: var(--correct-border) !important;
+      color: var(--correct-text) !important;
+      font-weight: 700;
+    }
+    .options-list li.incorrect-opt {
+      background-color: var(--wrong-bg) !important;
+      border-color: var(--wrong-border) !important;
+      color: var(--wrong-text) !important;
+      font-weight: 700;
+    }
+    .opt-letter {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: rgba(16, 86, 102, 0.12);
+      color: var(--bg-page);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Інпути, селекти, відповідності, хронологія */
+    input[type="text"], input[type="password"], select {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--bg-option);
+      border: 1.5px solid var(--accent-fig);
+      color: var(--text-main);
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    select.inline-select {
+      width: auto;
+      display: inline-block;
+      padding: 4px 10px;
+      margin: 2px 4px;
+      border: none;
+      border-bottom: 2px dashed var(--bg-page);
+      background: var(--badge-brass);
+      color: var(--text-main);
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .correct-input {
+      border-color: var(--correct-border) !important;
+      background-color: var(--correct-bg) !important;
+      color: var(--correct-text) !important;
+      font-weight: 700;
+    }
+    .incorrect-input {
+      border-color: var(--wrong-border) !important;
+      background-color: var(--wrong-bg) !important;
+      color: var(--wrong-text) !important;
+      font-weight: 700;
+    }
+
+    .matching-table { width: 100%; border-collapse: collapse; }
+    .matching-table td { padding: 7px 6px; vertical-align: middle; font-size: 0.92rem; }
+    .matching-table td:first-child { width: 38%; font-weight: 600; }
+
+    .ordering-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .ordering-item {
+      background: var(--bg-option);
+      border: 1.5px solid var(--accent-fig);
+      border-radius: 8px;
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .ordering-item.selected {
+      background: var(--badge-brass);
+      border-color: var(--bg-page);
+      box-shadow: 0 0 0 2px rgba(16, 86, 102, 0.25);
+    }
+    .ordering-item.correct-opt { background: var(--correct-bg) !important; border-color: var(--correct-border) !important; }
+    .ordering-item.incorrect-opt { background: var(--wrong-bg) !important; border-color: var(--wrong-border) !important; }
+    .ord-btns { display: flex; gap: 4px; flex-shrink: 0; }
+    .ord-btn {
+      background: var(--bg-page);
+      color: var(--bg-mandate);
+      border: 1px solid var(--gold-border);
+      border-radius: 5px;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ord-btn:hover { background: var(--accent-fig); }
+
+    /* Hotspot та Zoom */
+    .hotspot-wrapper {
+      position: relative;
+      width: 100%;
+      text-align: center;
+      margin: 10px 0 14px 0;
+    }
+    .zoom-btn {
+      background: var(--bg-page);
+      color: var(--bg-mandate);
+      border: 1px solid var(--gold-border);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .zoom-btn:hover { background: var(--accent-fig); }
+
+    .hotspot-container {
+      position: relative;
+      display: inline-block;
+      line-height: 0;
+      max-width: 100%;
+      margin: 0 auto;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid var(--gold-border);
+    }
+    .hotspot-container:not(.zoom-mode) img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 360px;
+    }
+
+    .zoom-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 20, 24, 0.88);
+      z-index: 9990;
+    }
+    .zoom-backdrop.active { display: block; }
+
+    .hotspot-container.zoom-mode {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: inline-block;
+      line-height: 0;
+      max-width: 94vw;
+      max-height: 90vh;
+      z-index: 9995;
+      box-shadow: 0 0 45px rgba(0,0,0,0.9);
+      background: #061D22;
+    }
+    .hotspot-container.zoom-mode img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 94vw;
+      max-height: 90vh;
+    }
+
+    .close-zoom-btn {
+      display: none;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 9999;
+      background: var(--bg-mandate);
+      color: var(--text-main);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hotspot-container.zoom-mode .close-zoom-btn { display: block; }
+
+    .pin-marker {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      background: var(--bg-page);
+      color: var(--bg-mandate);
+      border: 2.5px solid var(--gold-border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.45);
+      transition: transform 0.2s, background-color 0.2s;
+      z-index: 15;
+    }
+    .pin-marker:hover { transform: translate(-50%, -50%) scale(1.22); background: var(--accent-fig); }
+    .pin-marker.correct-pin { background-color: var(--correct-border) !important; border-color: #FFFDF7 !important; }
+    .pin-marker.incorrect-pin { background-color: var(--wrong-border) !important; border-color: #FFFDF7 !important; }
+
+    .hotspot-feedback-overlay {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 20;
+      display: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+    }
+    .hotspot-feedback-overlay.correct { display: block; background: var(--correct-bg); color: var(--correct-text); border: 2px solid var(--correct-border); }
+    .hotspot-feedback-overlay.incorrect { display: block; background: var(--wrong-bg); color: var(--wrong-text); border: 2px solid var(--wrong-border); }
+
+    /* Slider */
+    .slider-box { margin: 10px 0; text-align: center; }
+    input[type="range"] { width: 100%; height: 8px; cursor: pointer; accent-color: var(--accent-fig); }
+    .slider-value {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--bg-page);
+      margin-top: 6px;
+    }
+
+    .feedback { font-weight: 700; font-size: 0.94rem; min-height: 22px; }
+    .feedback.correct { color: var(--correct-border); }
+    .feedback.incorrect { color: var(--wrong-border); }
+
+    /* Блок 4: Підсумковий тест (окрема сторінка без відеоплеєра) */
+    .final-test-workspace {
+      padding: 26px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .final-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid rgba(184, 159, 93, 0.55);
+      padding-bottom: 12px;
+    }
+    .final-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .final-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--bg-option);
+      border: 1.5px solid var(--gold-border);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: default;
+    }
+    .final-dot.current { background: var(--bg-page); color: var(--bg-mandate); border-color: var(--bg-page); }
+    .final-dot.correct { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-text); }
+    .final-dot.incorrect { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong-text); }
+    .final-dot.clickable { cursor: pointer; }
+
+    /* Фінальний екран результатів (розбивка по блоках) */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      width: 100%;
+      margin: 10px 0;
+    }
+    .summary-box {
+      background: var(--bg-option);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: left;
+    }
+    .summary-box-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-fig);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .summary-box-val {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .summary-total-banner {
+      background: var(--badge-petrol);
+      border: 1.5px solid var(--bg-page);
+      border-radius: 10px;
+      padding: 14px 18px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Стилізовані браузерні підказки (Custom Tooltips) */
+    .custom-tooltip {
+      position: fixed;
+      z-index: 10000;
+      background-color: var(--text-main);
+      color: var(--bg-mandate);
+      border: 1.5px solid var(--gold-border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.35;
+      max-width: 280px;
+      pointer-events: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .custom-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Модальне вікно вчителя та скидання */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 32, 38, 0.85);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      padding: 26px 28px;
+      text-align: center;
+    }
+
+    /* Завантажувач */
+    .loader-box {
+      text-align: center;
+      padding: 70px 20px;
+      color: var(--bg-mandate);
+    }
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid rgba(247, 244, 213, 0.25);
+      border-top-color: var(--line-olive);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: rgba(247, 244, 213, 0.85);
+      font-size: 0.86rem;
+      border-top: 1px solid rgba(184, 159, 93, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Верхня панель -->
+    <div class="top-bar">
+      <div class="era-tag">
+        <svg width="18" height="20" viewBox="0 0 24 26" fill="none">
+          <path d="M2 2H22V14C22 20 12 24 12 24C12 24 2 20 2 14V2Z" fill="#105666" stroke="#B89F5D" stroke-width="1.8"/>
+          <path d="M12 5L13.2 9V18.5L12 21L10.8 18.5V9L12 5ZM7.5 7.5L9 9.5V15.5C9 16.8 10 17.5 11.2 17.5V19C8.8 19 7.5 17.6 7.5 15.2V7.5ZM16.5 7.5L15 9.5V15.5C15 16.8 14 17.5 12.8 17.5V19C15.2 19 16.5 17.6 16.5 15.2V7.5ZM8.5 13H15.5V14.3H8.5V13Z" fill="#F7F4D5"/>
+        </svg>
+        <span>Історія України • Перший етап Української революції (1917–1918 рр.)</span>
+      </div>
+
+      <div class="top-actions-wrap">
+        <div class="top-actions">
+          <button class="btn btn-gold" onclick="showFinalSummaryModal()" data-tip="Переглянути зведені результати за всіма блоками">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="13" width="4" height="7" rx="1" fill="#556F30" stroke="#0A3323" stroke-width="1.5"/>
+              <rect x="10" y="7" width="4" height="13" rx="1" fill="#B89F5D" stroke="#0A3323" stroke-width="1.5"/>
+              <rect x="17" y="4" width="4" height="16" rx="1" fill="#105666" stroke="#0A3323" stroke-width="1.5"/>
+              <line x1="2" y1="21" x2="22" y2="21" stroke="#0A3323" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span>Загальний результат</span>
+          </button>
+
+          <button class="btn-icon" onclick="openResetModal()" data-tip="Очистити збережений прогрес і почати спочатку">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+          </button>
+
+          <button class="btn-icon" id="top-fs-btn" onclick="togglePageFullscreen()" data-tip="На весь екран">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+            </svg>
+          </button>
+        </div>
+
+        <button class="teacher-subtle-btn" id="teacher-mode-btn" onclick="handleTeacherButtonClick()" data-tip="Вхід для вчителя: вільний перехід між запитаннями">
+          🔑 <span id="teacher-btn-label">Режим вчителя</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Екран завантаження з Google Apps Script -->
+    <div id="loader" class="loader-box">
+      <div class="spinner"></div>
+      <p>Завантажуємо завдання з бази даних...</p>
+    </div>
+
+    <!-- Основний інтерфейс -->
+    <main id="app-content" style="display: none; flex-direction: column; gap: 14px;">
+      <!-- Навігація 4 блоків -->
+      <nav class="nav-tabs" id="nav-tabs"></nav>
+
+      <!-- Панель прогресу та швидкості -->
+      <div class="mandate-card status-bar" id="status-bar">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+          <span class="badge-info" id="block-progress-badge">Прогрес блоку: 0 з 0</span>
+          <span class="badge-info badge-petrol" id="block-score-badge">Правильно: 0</span>
+          <span class="badge-info" id="total-progress-badge">Загалом: 0 з 40</span>
+        </div>
+
+        <div class="speed-controls" id="speed-controls" data-tip="Швидкість відтворення відео (максимум 1.5x)">
+          <span style="font-size: 0.78rem; padding: 0 4px;">Швидкість:</span>
+          <button class="speed-btn active" data-rate="1" onclick="setVideoSpeed(1)">1× </button>
+          <button class="speed-btn" data-rate="1.25" onclick="setVideoSpeed(1.25)">1.25×</button>
+          <button class="speed-btn" data-rate="1.5" onclick="setVideoSpeed(1.5)">1.5×</button>
+        </div>
+      </div>
+
+      <!-- Секція відеоплеєрів (блоки 1, 2, 3) -->
+      <section class="video-stage" id="video-stage">
+        <button class="fs-btn" id="video-fs-btn" onclick="toggleVideoFullscreen()" data-tip="Відео на весь екран">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+          </svg>
+        </button>
+
+        <!-- 3 окремі слоти плеєрів -->
+        <div class="player-slot active" id="slot-1"><div id="player-1"></div></div>
+        <div class="player-slot" id="slot-2"><div id="player-2"></div></div>
+        <div class="player-slot" id="slot-3"><div id="player-3"></div></div>
+
+        <!-- Шкала часу поточного відео -->
+        <div class="timeline-bar" id="timeline-bar">
+          <div class="timeline-progress" id="timeline-progress"></div>
+        </div>
+
+        <!-- Стартовий оверлей конкретного відео -->
+        <div class="overlay-screen active" id="video-start-overlay">
+          <div class="mandate-card quiz-card centered" id="video-start-card"></div>
+        </div>
+
+        <!-- Оверлей запитання у відео -->
+        <div class="overlay-screen" id="video-quiz-overlay">
+          <div class="mandate-card quiz-card" id="video-quiz-card"></div>
+        </div>
+      </section>
+
+      <!-- Секція Блоку 4: Підсумковий тест  -->
+      <section class="mandate-card final-test-workspace" id="final-test-section" style="display: none;">
+        <div class="final-header">
+          <div>
+            <h2 style="font-size: 1.4rem;">Підсумковий тест</h2>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">12 завдань: хронологія, історичні постаті, робота з джерелами та картами</p>
+          </div>
+          <div class="final-dots" id="final-dots"></div>
+        </div>
+
+        <div id="final-quiz-body"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Темний фон для збільшення зображень Hotspot -->
+  <div class="zoom-backdrop" id="zoom-backdrop" onclick="toggleHotspotZoom(false)"></div>
+
+  <!-- Стилізована браузерна підказка -->
+  <div class="custom-tooltip" id="custom-tooltip"></div>
+
+  <!-- Модальне вікно входу в режим вчителя -->
+  <div class="modal-overlay" id="teacher-modal">
+    <div class="mandate-card modal-box">
+      <h2 style="font-size: 1.35rem; margin-bottom: 6px;">Режим вчителя</h2>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
+        Введіть пароль вчителя для вільного переходу між усіма запитаннями, доступу до підсумкового тесту та перемотування відео.
+      </p>
+      <input type="password" id="teacher-pass-input" placeholder="Введіть пароль..." style="text-align: center; letter-spacing: 0.12em;" onkeydown="if(event.key==='Enter') verifyTeacherPassword()">
+      <div id="teacher-error" style="color: var(--wrong-border); font-size: 0.84rem; font-weight: 600; min-height: 20px; margin: 6px 0;"></div>
+      <div style="display: flex; gap: 10px; justify-content: center; margin-top: 8px;">
+        <button class="btn btn-outline" onclick="closeModal('teacher-modal')">Скасувати</button>
+        <button class="btn btn-primary" id="teacher-submit-btn" onclick="verifyTeacherPassword()">Увійти</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальне вікно підтвердження скидання -->
+  <div class="modal-overlay" id="reset-modal">
+    <div class="mandate-card modal-box">
+      <h2 style="font-size: 1.35rem; margin-bottom: 8px;">Скинути весь прогрес?</h2>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px;">
+        Усі відповіді за трьома відео та підсумковим тестом будуть очищені.
+      </p>
+      <div style="display: flex; gap: 10px; justify-content: center;">
+        <button class="btn btn-outline" onclick="closeModal('reset-modal')">Скасувати</button>
+        <button class="btn btn-primary" onclick="confirmResetAll()">Так, скинути</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Фінальний екран із розбивкою результатів -->
+  <div class="modal-overlay" id="summary-modal">
+    <div class="mandate-card quiz-card centered" style="max-width: 740px;">
+      <h2>Підсумки виконання відеоквізу</h2>
+      <div class="summary-grid" id="summary-grid"></div>
+      <div class="summary-total-banner" id="summary-total-banner"></div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px;">
+        <button class="btn btn-outline" onclick="closeModal('summary-modal')">Повернутися до завдань</button>
+        <button class="btn btn-primary" onclick="closeModal('summary-modal'); openResetModal();">Пройти квіз заново</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Створено Ольгою Герінбург + Gemini</span>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // ВСТАВ СЮДИ URL РОЗГОРНУТОГО GOOGLE APPS SCRIPT (ВЕБДОДАТКА)
+    // =========================================================================
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwkV4pAhHNSsdQ220xjTXa_8wBpSeUsfELrogv5K6mKkYvAyk0Z1ajNRvB9yu-i5v4bNA/exec';
+    const STORAGE_KEY = 'ukr_rev_videoquiz_stage1_v2';
+
+    let teacherMode = false;
+
+    const videosMeta = {
+      1: { id: 'Am-l-7hWlWY', title: 'Центральна Рада: початок революції', short: 'Відео 1', endSec: null, endTriggered: false },
+      2: { id: 'sZtdnf-5Sdw', title: 'Чотири Універсали Української Центральнї Ради', short: 'Відео 2', endSec: null, endTriggered: false },
+      3: { id: 'iqY9_cOsYSw', title: 'Еволюція та уроки Центральної Ради', short: 'Відео 3', endSec: null, endTriggered: false }
+    };
+
+    let videoQuestions = { 1: [], 2: [], 3: [] };
+    let finalQuestions = [];
+
+    // Стан по кожному відео
+    let players = { 1: null, 2: null, 3: null };
+    let playersReady = { 1: false, 2: false, 3: false };
+    let maxTimeWatched = { 1: 0, 2: 0, 3: 0 };
+    let playbackRate = 1;
+    let activeTab = 1; // 1, 2, 3 — відео; 4 — підсумковий тест
+    let checkTimer = null;
+
+    // Поточне активне запитання
+    let activeQuestion = null;
+    let activeContext = null; // 'video' або 'final'
+    let currentAttempts = 0;
+    let currentFinalIndex = 0;
+
+    // =========================================================================
+    // ЗАВАНТАЖЕННЯ ДАНИХ ЧЕРЕЗ GOOGLE APPS SCRIPT
+    // =========================================================================
+    async function loadAllDataFromScript() {
+      if (!SCRIPT_URL || SCRIPT_URL.includes('ВСТАВТЕ_СЮДИ')) {
+        document.getElementById('loader').innerHTML = `
+          <div class="mandate-card" style="max-width: 540px; margin: 0 auto; padding: 28px; color: var(--text-main); text-align: left;">
+            <h2 style="margin-bottom: 10px; text-align: center;">Потрібно підключити посилання на скрипт</h2>
+            <p style="font-size: 0.92rem; margin-bottom: 12px;">
+              Відкрийте цей HTML-файл у редакторі та вставте отримане посилання вебдодатка Google Apps Script у рядок:
+            </p>
+            <pre style="background: var(--badge-petrol); padding: 10px; border-radius: 6px; font-size: 0.82rem; overflow-x: auto;">const SCRIPT_URL = 'https://script.google.com/macros/s/.../exec';</pre>
+          </div>
+        `;
+        return;
+      }
+
+      try {
+        const resp = await fetch(`${SCRIPT_URL}?action=getData&t=${Date.now()}`);
+        if (!resp.ok) throw new Error('HTTP error ' + resp.status);
+        const data = await resp.json();
+        if (data.error) throw new Error(data.error);
+
+        // 1. Налаштування (назви та ID відео)
+        if (data.settings) {
+          if (data.settings['Відео_1_ID']) videosMeta[1].id = data.settings['Відео_1_ID'];
+          if (data.settings['Відео_1_Назва']) videosMeta[1].title = data.settings['Відео_1_Назва'];
+          if (data.settings['Відео_1_Фінал_сек']) videosMeta[1].endSec = parseInt(data.settings['Відео_1_Фінал_сек'], 10);
+          if (data.settings['Відео_2_ID']) videosMeta[2].id = data.settings['Відео_2_ID'];
+          if (data.settings['Відео_2_Назва']) videosMeta[2].title = data.settings['Відео_2_Назва'];
+          if (data.settings['Відео_2_Фінал_сек']) videosMeta[2].endSec = parseInt(data.settings['Відео_2_Фінал_сек'], 10);
+          if (data.settings['Відео_3_ID']) videosMeta[3].id = data.settings['Відео_3_ID'];
+          if (data.settings['Відео_3_Назва']) videosMeta[3].title = data.settings['Відео_3_Назва'];
+          if (data.settings['Відео_3_Фінал_сек']) videosMeta[3].endSec = parseInt(data.settings['Відео_3_Фінал_сек'], 10);
+        }
+
+        // 2. Завдання до відео
+        videoQuestions = { 1: [], 2: [], 3: [] };
+        const letterToIdx = { 'А': 0, 'Б': 1, 'В': 2, 'Г': 3, 'A': 0, 'B': 1, 'C': 2, 'D': 3 };
+
+        (data.videoQuestions || []).forEach((row, idx) => {
+          const vNum = parseInt(row['Відео'], 10);
+          if (![1, 2, 3].includes(vNum)) return;
+          const options = [row['Варіант_А'], row['Варіант_Б'], row['Варіант_В'], row['Варіант_Г']].filter(Boolean);
+          const rawCorr = String(row['Правильна'] || '').trim().toUpperCase();
+          const corrParts = rawCorr.split(/[,;.\s]+/).filter(Boolean);
+          const isMulti = corrParts.length > 1;
+
+          let corrVal, corrTextVal;
+          if (isMulti) {
+            corrVal = corrParts.map(p => letterToIdx[p] !== undefined ? letterToIdx[p] : (parseInt(p, 10) || 0));
+            corrTextVal = corrVal.map(i => options[i]).filter(Boolean).join('; ');
+          } else {
+            corrVal = letterToIdx[rawCorr] !== undefined ? letterToIdx[rawCorr] : (parseInt(rawCorr, 10) || 0);
+            corrTextVal = options[corrVal] || '';
+          }
+
+          videoQuestions[vNum].push({
+            uid: `v${vNum}_${idx}`,
+            videoNum: vNum,
+            time: parseInt(row['Таймкод_сек'], 10) || 10,
+            type: isMulti ? 'multiChoice' : 'choice',
+            title: row['Заголовок'] || `Запитання ${idx + 1}`,
+            question: row['Питання'] || '',
+            options: options,
+            correct: corrVal,
+            correctText: corrTextVal,
+            explanation: row['Пояснення'] || '',
+            triggered: false,
+            status: null,
+            firstAttempt: false,
+            userAnswer: null
+          });
+        });
+    
+        [1, 2, 3].forEach(vNum => videoQuestions[vNum].sort((a, b) => a.time - b.time));
+
+        // 3. Підсумковий тест (12 завдань)
+        finalQuestions = (data.finalQuestions || []).map((row, idx) => {
+          const qType = String(row['Тип'] || 'choice').trim();
+          const rawParams = String(row['Варіанти_або_Параметри'] || '').trim();
+          const rawCorrect = String(row['Правильна_відповідь'] || '').trim();
+          let parsedParams = null;
+          if (rawParams) {
+            try { parsedParams = JSON.parse(rawParams); } catch (e) { console.warn('JSON parse error in row', idx, e); }
+          }
+
+          const base = {
+            uid: `final_${idx}`,
+            num: parseInt(row['Номер'], 10) || (idx + 1),
+            type: qType,
+            title: row['Заголовок'] || `Завдання ${idx + 1}`,
+            question: row['Питання'] || '',
+            imgUrl: String(row['Зображення'] || '').trim(),
+            explanation: row['Пояснення'] || '',
+            status: null,
+            firstAttempt: false,
+            userAnswer: null
+          };
+
+          if (qType === 'choice') {
+            base.options = Array.isArray(parsedParams) ? parsedParams : [];
+            base.correct = parseInt(rawCorrect, 10) || 0;
+            base.correctText = base.options[base.correct] || rawCorrect;
+          } else if (qType === 'multiChoice') {
+            base.options = Array.isArray(parsedParams) ? parsedParams : [];
+            base.correct = rawCorrect.split(/[,.]/).map(s => parseInt(s.trim(), 10));
+            base.correctText = base.correct.map(i => base.options[i]).filter(Boolean).join('; ');
+          } else if (qType === 'hotspot') {
+            base.pins = Array.isArray(parsedParams) ? parsedParams : [];
+            base.correct = parseInt(rawCorrect, 10) || 1;
+            base.correctText = `Мітка №${base.correct}`;
+          } else if (qType === 'ordering') {
+            base.items = Array.isArray(parsedParams) ? parsedParams : [];
+            base.correctOrder = rawCorrect.split(',').map(s => s.trim());
+            base.correctText = base.correctOrder.map((id, i) => {
+              const found = base.items.find(it => it.id === id);
+              return `${i + 1}. ${found ? found.text : id}`;
+            }).join(' → ');
+          } else if (qType === 'multiDropdown') {
+            base.dropdowns = Array.isArray(parsedParams) ? parsedParams : [];
+            base.correctText = rawCorrect;
+          } else if (qType === 'matching') {
+            base.pairs = parsedParams && parsedParams.pairs ? parsedParams.pairs : [];
+            base.allOptions = parsedParams && parsedParams.options ? parsedParams.options : [];
+            base.correctText = base.pairs.map(p => `${p.item} — ${p.correct}`).join('; ');
+          } else if (qType === 'slider') {
+            base.min = parsedParams && parsedParams.min !== undefined ? parsedParams.min : 1914;
+            base.max = parsedParams && parsedParams.max !== undefined ? parsedParams.max : 1921;
+            base.start = parsedParams && parsedParams.start !== undefined ? parsedParams.start : 1917;
+            base.sliderMode = parsedParams && parsedParams.mode ? parsedParams.mode : 'year';
+            base.startYear = parsedParams && parsedParams.startYear ? parsedParams.startYear : 1917;
+            base.startMonth = parsedParams && parsedParams.startMonth !== undefined ? parsedParams.startMonth : 0;
+            base.correct = parseInt(rawCorrect, 10);
+            base.correctText = formatSliderLabel(base, base.correct);
+          } else if (qType === 'boolean') {
+            base.correct = rawCorrect;
+            base.correctText = rawCorrect;
+          } else if (qType === 'text') {
+            base.correct = rawCorrect;
+            base.correctText = rawCorrect;
+          }
+
+          return base;
+        });
+
+        restoreProgress();
+        document.getElementById('loader').style.display = 'none';
+        document.getElementById('app-content').style.display = 'flex';
+
+        renderNavTabs();
+        initYouTubePlayers();
+        switchTab(1);
+      } catch (err) {
+        document.getElementById('loader').innerHTML = `
+          <div class="mandate-card" style="max-width: 520px; margin: 0 auto; padding: 28px; color: var(--text-main);">
+            <h2 style="margin-bottom: 10px;">Не вдалося завантажити дані зі скрипта</h2>
+            <p style="font-size: 0.92rem; margin-bottom: 16px;">Перевірте, чи правильно скопійовано URL вебдодатка та чи обрано в налаштуваннях розгортання доступ «Усі» (Anyone).</p>
+            <button class="btn btn-primary" onclick="location.reload()">Оновити сторінку</button>
+          </div>
+        `;
+        console.error(err);
+      }
+    }
+
+    // =========================================================================
+    // ПЕРЕВІРКА УМОВИ ДОСТУПУ ДО ПІДСУМКОВОГО ТЕСТУ
+    // =========================================================================
+    function areAllVideosCompleted() {
+      if (teacherMode) return true;
+      return [1, 2, 3].every(vNum => {
+        const qs = videoQuestions[vNum];
+        return qs.length > 0 && qs.every(q => q.status !== null);
+      });
+    }
+
+    // =========================================================================
+    // ЗБЕРЕЖЕННЯ ТА ВІДНОВЛЕННЯ ПРОГРЕСУ (LOCALSTORAGE)
+    // =========================================================================
+    function saveProgress() {
+      const state = {
+        maxTimeWatched,
+        currentFinalIndex,
+        videos: {
+          1: videoQuestions[1].map(q => ({ uid: q.uid, triggered: q.triggered, status: q.status, firstAttempt: q.firstAttempt, userAnswer: q.userAnswer })),
+          2: videoQuestions[2].map(q => ({ uid: q.uid, triggered: q.triggered, status: q.status, firstAttempt: q.firstAttempt, userAnswer: q.userAnswer })),
+          3: videoQuestions[3].map(q => ({ uid: q.uid, triggered: q.triggered, status: q.status, firstAttempt: q.firstAttempt, userAnswer: q.userAnswer }))
+        },
+        final: finalQuestions.map(q => ({ uid: q.uid, status: q.status, firstAttempt: q.firstAttempt, userAnswer: q.userAnswer }))
+      };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function restoreProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const state = JSON.parse(raw);
+        if (state.maxTimeWatched) maxTimeWatched = state.maxTimeWatched;
+        if (typeof state.currentFinalIndex === 'number') currentFinalIndex = state.currentFinalIndex;
+
+        [1, 2, 3].forEach(vNum => {
+          if (state.videos && Array.isArray(state.videos[vNum])) {
+            state.videos[vNum].forEach(savedQ => {
+              const target = videoQuestions[vNum].find(q => q.uid === savedQ.uid);
+              if (target) {
+                target.triggered = savedQ.triggered;
+                target.status = savedQ.status;
+                target.firstAttempt = savedQ.firstAttempt;
+                target.userAnswer = savedQ.userAnswer;
+              }
+            });
+          }
+        });
+
+        if (state.final && Array.isArray(state.final)) {
+          state.final.forEach(savedF => {
+            const target = finalQuestions.find(q => q.uid === savedF.uid);
+            if (target) {
+              target.status = savedF.status;
+              target.firstAttempt = savedF.firstAttempt;
+              target.userAnswer = savedF.userAnswer;
+            }
+          });
+        }
+      } catch (e) {}
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.add('active');
+    }
+
+    function confirmResetAll() {
+      localStorage.removeItem(STORAGE_KEY);
+      maxTimeWatched = { 1: 0, 2: 0, 3: 0 };
+      currentFinalIndex = 0;
+
+      [1, 2, 3].forEach(vNum => {
+        videoQuestions[vNum].forEach(q => {
+          q.triggered = false;
+          q.status = null;
+          q.firstAttempt = false;
+          q.userAnswer = null;
+        });
+        if (players[vNum] && playersReady[vNum]) {
+          players[vNum].seekTo(0, true);
+          players[vNum].pauseVideo();
+        }
+      });
+
+      finalQuestions.forEach(q => {
+        q.status = null;
+        q.firstAttempt = false;
+        q.userAnswer = null;
+        if (q.shuffledItems) delete q.shuffledItems;
+      });
+
+      closeModal('reset-modal');
+      document.getElementById('video-quiz-overlay').classList.remove('active');
+      renderNavTabs();
+      switchTab(1);
+    }
+
+    // =========================================================================
+    // YOUTUBE IFRAME API (3 ОКРЕМІ ПЛЕЄРИ)
+    // =========================================================================
+    function initYouTubePlayers() {
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(tag);
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      [1, 2, 3].forEach(vNum => {
+        players[vNum] = new YT.Player(`player-${vNum}`, {
+          videoId: videosMeta[vNum].id,
+          playerVars: {
+            origin: window.location.origin || '*',
+            controls: 1,
+            rel: 0,
+            fs: 0,
+            modestbranding: 1
+          },
+          events: {
+            onReady: () => {
+              playersReady[vNum] = true;
+              if (activeTab === vNum) {
+                renderTimelineMarkers(vNum);
+                showVideoStartScreen(vNum);
+              }
+            },
+            onStateChange: (e) => handlePlayerStateChange(vNum, e),
+            onPlaybackRateChange: (e) => enforceMaxSpeed(vNum, e.data)
+          }
+        });
+      });
+    };
+
+    function enforceMaxSpeed(vNum, rate) {
+      if (rate > 1.5) {
+        players[vNum].setPlaybackRate(1.5);
+        setVideoSpeed(1.5, false);
+      }
+    }
+
+    function setVideoSpeed(rate, applyToPlayer = true) {
+      playbackRate = Math.min(1.5, rate);
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        btn.classList.toggle('active', parseFloat(btn.dataset.rate) === playbackRate);
+      });
+      if (applyToPlayer && [1, 2, 3].includes(activeTab) && players[activeTab] && playersReady[activeTab]) {
+        players[activeTab].setPlaybackRate(playbackRate);
+      }
+    }
+
+    function handlePlayerStateChange(vNum, event) {
+      if (activeTab !== vNum) return;
+
+      if (event.data === YT.PlayerState.PLAYING) {
+        if (document.getElementById('video-quiz-overlay').classList.contains('active')) {
+          players[vNum].pauseVideo();
+          return;
+        }
+        players[vNum].setPlaybackRate(playbackRate);
+        renderTimelineMarkers(vNum);
+        clearInterval(checkTimer);
+        checkTimer = setInterval(() => checkVideoLoop(vNum), 250);
+      } else {
+        clearInterval(checkTimer);
+      }
+
+      if (event.data === YT.PlayerState.ENDED) {
+        const qs = videoQuestions[vNum];
+        const doneCount = qs.filter(q => q.status !== null).length;
+        if (doneCount >= qs.length) {
+          showVideoCompletedOverlay(vNum);
+        } else if (!teacherMode) {
+          playDenySound();
+          players[vNum].seekTo(maxTimeWatched[vNum], true);
+          players[vNum].playVideo();
+        }
+      }
+    }
+
+    function checkVideoLoop(vNum) {
+      const p = players[vNum];
+      if (!p || !playersReady[vNum]) return;
+
+      const cur = p.getCurrentTime();
+      const dur = p.getDuration();
+
+      if (p.getPlaybackRate() > 1.5) {
+        p.setPlaybackRate(1.5);
+        setVideoSpeed(1.5, false);
+      }
+
+      if (dur > 0) {
+        document.getElementById('timeline-progress').style.width = `${(cur / dur) * 100}%`;
+      }
+
+      if (!teacherMode && cur > maxTimeWatched[vNum] + 3.5) {
+        playDenySound();
+        p.seekTo(maxTimeWatched[vNum], true);
+        return;
+      } else if (cur > maxTimeWatched[vNum]) {
+        maxTimeWatched[vNum] = cur;
+        saveProgress();
+      }
+
+      const qs = videoQuestions[vNum];
+      for (let q of qs) {
+        if (!q.triggered && cur >= q.time) {
+          q.triggered = true;
+          saveProgress();
+          p.pauseVideo();
+          openVideoQuestion(q);
+          break;
+        }
+      }
+      const endSec = videosMeta[vNum].endSec;
+      const allQsDone = qs.length > 0 && qs.every(q => q.status !== null);
+      if (endSec && !videosMeta[vNum].endTriggered && allQsDone && cur >= endSec) {
+        videosMeta[vNum].endTriggered = true;
+        p.pauseVideo();
+        renderTimelineMarkers(vNum);
+        showVideoCompletedOverlay(vNum);
+      }
+    }
+
+    // =========================================================================
+    // ПЕРЕМИКАННЯ МІЖ 4 БЛОКАМИ (СТОРІНКАМИ)
+    // =========================================================================
+    function renderNavTabs() {
+      const nav = document.getElementById('nav-tabs');
+      nav.innerHTML = '';
+
+      [1, 2, 3].forEach(vNum => {
+        const qs = videoQuestions[vNum];
+        const done = qs.filter(q => q.status !== null).length;
+        const isAllDone = qs.length > 0 && done === qs.length;
+
+        const btn = document.createElement('button');
+        btn.className = `nav-tab ${activeTab === vNum ? 'active' : ''}`;
+        btn.onclick = () => switchTab(vNum);
+        btn.setAttribute('data-tip', `Перейти до перегляду: ${videosMeta[vNum].title}`);
+        btn.innerHTML = `
+          <span class="nav-tab-num">Блок ${vNum} • Відео</span>
+          <span class="nav-tab-title">${videosMeta[vNum].title}</span>
+          <span class="nav-tab-meta">
+            <span>Завдань: ${done} з ${qs.length}</span>
+            ${isAllDone ? '<span class="nav-tab-done">✓ Завершено</span>' : ''}
+          </span>
+        `;
+        nav.appendChild(btn);
+      });
+
+      // Блок 4: Підсумковий тест (відкривається після завершення всіх 3 відео)
+      const fDone = finalQuestions.filter(q => q.status !== null).length;
+      const fAllDone = finalQuestions.length > 0 && fDone === finalQuestions.length;
+      const unlocked = areAllVideosCompleted();
+
+      const fBtn = document.createElement('button');
+      fBtn.id = 'nav-tab-final';
+      fBtn.className = `nav-tab ${activeTab === 4 ? 'active' : ''} ${!unlocked ? 'locked' : ''}`;
+      fBtn.onclick = () => {
+        if (!areAllVideosCompleted()) {
+          playDenySound();
+          fBtn.classList.remove('shake');
+          void fBtn.offsetWidth;
+          fBtn.classList.add('shake');
+          return;
+        }
+        switchTab(4);
+      };
+      fBtn.setAttribute(
+        'data-tip',
+        unlocked
+          ? 'Підсумкове тестування за всіма відео'
+          : '🔒 Спочатку виконайте всі завдання у трьох навчальних відео'
+      );
+      fBtn.innerHTML = `
+        <span class="nav-tab-num">
+          <span>Блок 4 • Контроль</span>
+          <span>${unlocked
+            ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="11" width="16" height="10" rx="2.5" fill="#556F30" stroke="#B89F5D" stroke-width="1.8"/>
+                <path d="M8 11V7a4 4 0 0 1 7.6-1.7" stroke="#556F30" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="16" r="1.5" fill="#F7F4D5"/>
+              </svg>`
+            : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <rect x="4" y="11" width="16" height="10" rx="2.5" fill="#EFE6C4" stroke="#B89F5D" stroke-width="1.8"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#105666" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="16" r="1.5" fill="#105666"/>
+              </svg>`
+          }</span>
+        </span>
+        <span class="nav-tab-title">Підсумковий тест</span>
+        <span class="nav-tab-meta">
+          <span>${unlocked ? `Завдань: ${fDone} з ${finalQuestions.length}` : 'Опрацюйте 3 відео'}</span>
+          ${fAllDone ? '<span class="nav-tab-done">✓ Завершено</span>' : ''}
+        </span>
+      `;
+      nav.appendChild(fBtn);
+    }
+
+    function switchTab(tabNum) {
+      if (tabNum === 4 && !areAllVideosCompleted()) {
+        playDenySound();
+        return;
+      }
+
+      clearInterval(checkTimer);
+      [1, 2, 3].forEach(v => {
+        if (players[v] && playersReady[v] && typeof players[v].pauseVideo === 'function') {
+          players[v].pauseVideo();
+        }
+      });
+
+      activeTab = tabNum;
+      renderNavTabs();
+      updateTopStatusBadges();
+
+      const videoStage = document.getElementById('video-stage');
+      const finalSection = document.getElementById('final-test-section');
+      const speedControls = document.getElementById('speed-controls');
+
+      if ([1, 2, 3].includes(tabNum)) {
+        videoStage.style.display = 'block';
+        finalSection.style.display = 'none';
+        speedControls.style.display = 'inline-flex';
+
+        [1, 2, 3].forEach(v => {
+          document.getElementById(`slot-${v}`).classList.toggle('active', v === tabNum);
+        });
+
+        document.getElementById('video-quiz-overlay').classList.remove('active');
+        renderTimelineMarkers(tabNum);
+        showVideoStartScreen(tabNum);
+      } else {
+        videoStage.style.display = 'none';
+        finalSection.style.display = 'flex';
+        speedControls.style.display = 'none';
+        renderFinalTestSection();
+      }
+    }
+
+    function updateTopStatusBadges() {
+      let blockDone = 0, blockTotal = 0, blockCorrect = 0;
+
+      if ([1, 2, 3].includes(activeTab)) {
+        const qs = videoQuestions[activeTab];
+        blockTotal = qs.length;
+        blockDone = qs.filter(q => q.status !== null).length;
+        blockCorrect = qs.filter(q => q.status === 'correct').length;
+      } else {
+        blockTotal = finalQuestions.length;
+        blockDone = finalQuestions.filter(q => q.status !== null).length;
+        blockCorrect = finalQuestions.filter(q => q.status === 'correct').length;
+      }
+
+      const allQs = [...videoQuestions[1], ...videoQuestions[2], ...videoQuestions[3], ...finalQuestions];
+      const totalDone = allQs.filter(q => q.status !== null).length;
+      const totalAll = allQs.length;
+
+      document.getElementById('block-progress-badge').textContent = `Прогрес блоку: ${blockDone} з ${blockTotal}`;
+      document.getElementById('block-score-badge').textContent = `Правильно: ${blockCorrect}`;
+      document.getElementById('total-progress-badge').textContent = `Загальний прогрес: ${totalDone} з ${totalAll}`;
+    }
+
+    // =========================================================================
+    // СТАРТОВИЙ ТА ФІНАЛЬНИЙ ЕКРАНИ КОНКРЕТНОГО ВІДЕО
+    // =========================================================================
+    function formatSec(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function showVideoStartScreen(vNum) {
+      const overlay = document.getElementById('video-start-overlay');
+      const card = document.getElementById('video-start-card');
+      const qs = videoQuestions[vNum];
+      const done = qs.filter(q => q.status !== null).length;
+      const watched = maxTimeWatched[vNum] || 0;
+
+      if (done === qs.length && qs.length > 0) {
+        showVideoCompletedOverlay(vNum);
+        return;
+      }
+
+      if (done > 0 || watched > 5) {
+        card.innerHTML = `
+          <h2>${videosMeta[vNum].title}</h2>
+          <p class="q-text">Збережено прогрес: зупинка на <strong>${formatSec(watched)}</strong> • виконано <strong>${done} з ${qs.length}</strong> завдань.</p>
+          <div class="disclaimer-note">Ви можете продовжити перегляд із місця зупинки або переглянути вже відкриті мітки на шкалі часу.</div>
+          <button class="btn btn-primary" onclick="startVideoPlayback(${vNum})">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <polygon points="6,4 20,12 6,20" fill="#FFFDF7" stroke="#EFE6C4" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            <span>Продовжити перегляд</span>
+          </button>
+        `;
+      } 
+      else {
+        card.innerHTML = `
+          <h2>${videosMeta[vNum].title}</h2>
+          <p class="q-text">Перегляньте навчальне відео. Воно зупинятиметься перед ключовими фактами для виконання тестових завдань.</p>
+          <div class="disclaimer-note" style="display: flex; align-items: flex-start; gap: 10px; text-align: left;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink: 0; margin-top: 2px;">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" fill="#EFE6C4" stroke="#B89F5D" stroke-width="2" stroke-linejoin="round"/>
+              <line x1="12" y1="9" x2="12" y2="13.5" stroke="#0A3323" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="12" cy="17" r="1.2" fill="#0A3323"/>
+            </svg>
+            <span>Перемотування відео до міток із завданнями недоступне, але ви можете змінювати швидкість відтворення та переходити між відео зі збереженням свого прогресу.<br>Підсумковий тест відкриється після опрацювання всіх трьох відео.</span>
+          </div>
+          <button class="btn btn-primary" onclick="startVideoPlayback(${vNum})">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <polygon points="6,4 20,12 6,20" fill="#FFFDF7" stroke="#EFE6C4" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            <span>Розпочати перегляд</span>
+          </button>
+        `;
+      }
+      overlay.classList.add('active');
+    }
+
+    function startVideoPlayback(vNum) {
+      document.getElementById('video-start-overlay').classList.remove('active');
+      const p = players[vNum];
+      if (p && playersReady[vNum]) {
+        p.setPlaybackRate(playbackRate);
+        if (maxTimeWatched[vNum] > 2) {
+          p.seekTo(maxTimeWatched[vNum], true);
+        }
+        p.playVideo();
+      }
+    }
+
+    function showVideoCompletedOverlay(vNum) {
+      const overlay = document.getElementById('video-start-overlay');
+      const card = document.getElementById('video-start-card');
+      const qs = videoQuestions[vNum];
+      const correctCount = qs.filter(q => q.status === 'correct').length;
+
+      // Знаходимо наступне незавершене відео або підсумковий тест
+      const unfinishedVideo = [1, 2, 3].find(v => videoQuestions[v].some(q => q.status === null));
+      let nextTab = 4;
+      let nextLabel = 'Перейти до підсумкового тесту →';
+
+      if (unfinishedVideo) {
+        nextTab = unfinishedVideo;
+        nextLabel = `Перейти до Відео ${unfinishedVideo} →`;
+      }
+
+      card.innerHTML = `
+        <h2>✓ Блок «${videosMeta[vNum].title}» завершено!</h2>
+        <p class="q-text">Правильних відповідей: <strong>${correctCount} з ${qs.length}</strong> (${Math.round((correctCount / qs.length) * 100)}%).</p>
+        <div class="disclaimer-note">
+          ${unfinishedVideo
+            ? `Щоб відкрити підсумковий тест, завершіть перегляд решти відео.`
+            : `Усі три навчальні відео опрацьовано! Підсумковий тест відкрито.`}
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+          <button class="btn btn-outline" onclick="document.getElementById('video-start-overlay').classList.remove('active')">Переглянути відео ще раз</button>
+          <button class="btn btn-primary" onclick="switchTab(${nextTab})">${nextLabel}</button>
+        </div>
+      `;
+      overlay.classList.add('active');
+    }
+
+    // =========================================================================
+    // МІТКИ НА ШКАЛІ ЧАСУ ТА РЕЖИМ ВЧИТЕЛЯ
+    // =========================================================================
+    function renderTimelineMarkers(vNum) {
+      const bar = document.getElementById('timeline-bar');
+      bar.querySelectorAll('.marker').forEach(m => m.remove());
+
+      const p = players[vNum];
+      const dur = (p && playersReady[vNum] && p.getDuration) ? p.getDuration() : 0;
+      const fallbackDur = vNum === 1 ? 424 : (vNum === 2 ? 720 : 488);
+      const totalDur = dur > 0 ? dur : fallbackDur;
+
+      const qs = videoQuestions[vNum];
+      let prevPct = -10;
+
+      qs.forEach((q, idx) => {
+        const pct = Math.min(98, Math.max(2, (q.time / totalDur) * 100));
+        const marker = document.createElement('div');
+
+        let cls = 'marker';
+        if (q.status === 'correct') cls += ' correct-marker';
+        else if (q.status === 'incorrect') cls += ' incorrect-marker';
+        if (teacherMode && q.status === null) cls += ' teacher-marker';
+
+        marker.className = cls;
+        marker.id = `marker-${q.uid}`;
+        marker.style.left = `${pct}%`;
+
+        if (Math.abs(pct - prevPct) < 2.8) {
+          marker.style.top = (idx % 2 === 0) ? '25%' : '75%';
+        }
+        prevPct = pct;
+
+        const statusLabel = q.status === 'correct' ? '✓ Виконано правильно' : (q.status === 'incorrect' ? '✗ Виконано з помилкою' : (teacherMode ? '🔑 Режим вчителя: відкрити' : '🔒 Недоступно до перегляду'));
+        marker.setAttribute('data-tip', `${q.title} [${formatSec(q.time)}] — ${statusLabel}`);
+
+        marker.onclick = (e) => {
+          e.stopPropagation();
+          if (teacherMode) {
+            if (p && playersReady[vNum]) p.pauseVideo();
+            document.getElementById('video-start-overlay').classList.remove('active');
+            openVideoQuestion(q);
+          } else if (q.status !== null) {
+            if (p && playersReady[vNum]) p.pauseVideo();
+            openReviewModal(q);
+          } else {
+            playDenySound();
+            marker.classList.add('shake');
+            setTimeout(() => marker.classList.remove('shake'), 320);
+          }
+        };
+
+        bar.appendChild(marker);
+      });
+      if (videosMeta[vNum].endSec) {
+        const endPct = Math.min(98.5, Math.max(4, (videosMeta[vNum].endSec / totalDur) * 100));
+        const allDone = qs.length > 0 && qs.every(q => q.status !== null);
+        const fMarker = document.createElement('div');
+        fMarker.className = `marker finish-marker ${allDone && videosMeta[vNum].endTriggered ? 'done' : ''}`;
+        fMarker.style.left = `${endPct}%`;
+        fMarker.innerHTML = `
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+            <path d="M5 3V21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M5 4H19L16.5 9L19 14H5V4Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        `;
+        fMarker.setAttribute('data-tip', `Завершення блоку [${formatSec(videosMeta[vNum].endSec)}] — додивіться до цієї мітки для переходу далі`);
+        fMarker.onclick = (e) => {
+          e.stopPropagation();
+          if (teacherMode || (allDone && videosMeta[vNum].endTriggered)) {
+            if (p && playersReady[vNum]) p.pauseVideo();
+            showVideoCompletedOverlay(vNum);
+          } else {
+            playDenySound();
+            fMarker.classList.add('shake');
+            setTimeout(() => fMarker.classList.remove('shake'), 320);
+          }
+        };
+        bar.appendChild(fMarker);
+      }
+    }
+
+    // =========================================================================
+    // РЕНДЕРИНГ ЗАВДАНЬ
+    // =========================================================================
+    function openVideoQuestion(q) {
+      activeContext = 'video';
+      activeQuestion = q;
+      currentAttempts = 0;
+      const card = document.getElementById('video-quiz-card');
+      card.innerHTML = buildQuestionHTML(q);
+      document.getElementById('video-quiz-overlay').classList.add('active');
+    }
+
+    function openReviewModal(q) {
+      const card = document.getElementById('video-quiz-card');
+      const isOk = q.status === 'correct';
+      card.innerHTML = `
+        <h2>${q.title}</h2>
+        <p class="q-text">${q.question}</p>
+        <div class="disclaimer-note" style="border-left-color: ${isOk ? 'var(--correct-border)' : 'var(--wrong-border)'};">
+          <div><strong>Ваша відповідь:</strong> <span style="color: ${isOk ? 'var(--correct-border)' : 'var(--wrong-border)'}; font-weight: 700;">${q.userAnswer || '—'}</span></div>
+          ${!isOk ? `<div style="margin-top: 4px;"><strong>Правильна відповідь:</strong> <span style="color: var(--correct-border); font-weight: 700;">${q.correctText}</span></div>` : ''}
+        </div>
+        <button class="btn btn-primary" onclick="closeVideoQuizOverlay()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <polygon points="6,4 20,12 6,20" fill="#FFFDF7" stroke="#EFE6C4" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+          <span>Продовжити перегляд</span>
+        </button>
+      `;
+      document.getElementById('video-quiz-overlay').classList.add('active');
+    }
+
+    function togglePeekVideoFrame(isPeeking) {
+      const overlay = document.getElementById('video-quiz-overlay');
+      if (overlay) overlay.classList.toggle('peeking-frame', isPeeking);
+    }
+
+    function closeVideoQuizOverlay() {
+      toggleHotspotZoom(false);
+      const overlay = document.getElementById('video-quiz-overlay');
+      if (overlay) {
+        overlay.classList.remove('active', 'peeking-frame');
+      }
+      if ([1, 2, 3].includes(activeTab) && players[activeTab] && playersReady[activeTab]) {
+        players[activeTab].playVideo();
+      }
+    }
+
+    const UKR_MONTHS = [
+      'січень', 'лютий', 'березень', 'квітень', 'травень', 'червень',
+      'липень', 'серпень', 'вересень', 'жовтень', 'листопад', 'грудень'
+    ];
+
+    function formatSliderLabel(q, val) {
+      if (q.sliderMode === 'monthYear') {
+        const totalMonths = (q.startYear * 12) + q.startMonth + Number(val);
+        const y = Math.floor(totalMonths / 12);
+        const m = totalMonths % 12;
+        return `${UKR_MONTHS[m]} ${y} р.`;
+      }
+      return `${val} рік`;
+    }
+
+    function formatQuestionText(text) {
+      if (!text) return '';
+      return text.replace(/(?:\n\s*)?(«[\s\S]{35,}?»)/g, '<blockquote class="source-quote">$1</blockquote>');
+    }
+
+    function buildQuestionHTML(q) {
+      const letters = ['А', 'Б', 'В', 'Г'];
+      const peekBtn = (activeContext === 'video')
+        ? `<button type="button" class="peek-btn" onclick="togglePeekVideoFrame(true)" data-tip="Тимчасово згорнути картку, щоб роздивитися стоп-кадр відео">👁 Кадр відео</button>`
+        : '';
+      const teacherCloseBtn = (teacherMode && activeContext === 'video')
+        ? `<button type="button" class="btn btn-outline" style="padding: 5px 12px; font-size: 0.82rem;" onclick="closeVideoQuizOverlay()" data-tip="Закрити перегляд завдання (режим вчителя)">✕ Закрити</button>`
+        : '';
+      const peekRestoreBar = (activeContext === 'video')
+        ? `<div class="peek-restore-bar"><span>Відео на паузі</span><button type="button" class="peek-btn" onclick="togglePeekVideoFrame(false)">Повернутися до питання</button></div>`
+        : '';
+      let body = `
+        ${peekRestoreBar}
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <h2>${q.title}</h2>
+          <div style="display: flex; align-items: center; gap: 6px;">${peekBtn}${teacherCloseBtn}</div>
+        </div>
+        <div class="q-text">${formatQuestionText(q.question)}</div>
+      `;
+      if (q.type === 'choice') {
+        body += `<ul class="options-list">`;
+        q.options.forEach((opt, i) => {
+          body += `<li id="opt-${i}" onclick="selectSingleOption(${i})"><span class="opt-letter">${letters[i] || (i + 1)}</span><span>${opt}</span></li>`;
+        });
+        body += `</ul><button class="btn btn-primary" id="submit-btn" onclick="submitSingleChoice()">Відповісти</button>`;
+      } else if (q.type === 'multiChoice') {
+        body += `<p style="font-size: 0.84rem; color: var(--text-muted);">Оберіть саме 2 правильні варіанти:</p><ul class="options-list">`;
+        q.options.forEach((opt, i) => {
+          body += `<li id="opt-${i}" onclick="toggleMultiOption(${i})"><span class="opt-letter">${letters[i] || (i + 1)}</span><span>${opt}</span></li>`;
+        });
+        body += `</ul><button class="btn btn-primary" id="submit-btn" onclick="submitMultiChoice()">Відповісти</button>`;
+      } else if (q.type === 'hotspot') {
+        let pinsHtml = '';
+        (q.pins || []).forEach(p => {
+          pinsHtml += `<div class="pin-marker" id="pin-${p.id}" style="top:${p.top}; left:${p.left};" onclick="submitHotspot(${p.id})">${p.label}</div>`;
+        });
+        body += `
+          <div class="hotspot-wrapper">
+            <div style="margin-bottom: 8px;">
+              <button type="button" class="zoom-btn" id="zoom-btn" onclick="toggleHotspotZoom()">🔍 Збільшити зображення</button>
+            </div>
+            <div class="hotspot-container" id="hotspot-container">
+              <img src="${q.imgUrl}" alt="Ілюстрація">
+              ${pinsHtml}
+              <button type="button" class="close-zoom-btn" onclick="toggleHotspotZoom(false)">✕ Зменшити</button>
+              <div class="hotspot-feedback-overlay" id="hotspot-fb"></div>
+            </div>
+          </div>
+        `;
+      }
+      else if (q.type === 'ordering') {
+        if (!q.shuffledItems) {
+          q.shuffledItems = [...q.items].sort(() => Math.random() - 0.5);
+        }
+        body += `<ul class="ordering-list" id="ordering-list">`;
+        q.shuffledItems.forEach(item => {
+          body += `
+            <li class="ordering-item" data-id="${item.id}" onclick="selectOrdItem(this)">
+              <span class="ord-text">${item.text}</span>
+              <div class="ord-btns">
+                <button type="button" class="ord-btn" onclick="event.stopPropagation(); moveOrdItem(this, -1)" data-tip="Перемістити вище">▲</button>
+                <button type="button" class="ord-btn" onclick="event.stopPropagation(); moveOrdItem(this, 1)" data-tip="Перемістити нижче">▼</button>
+              </div>
+            </li>`;
+        });
+        body += `</ul><button class="btn btn-primary" id="submit-btn" onclick="submitOrdering()">Відповісти</button>`;
+      } else if (q.type === 'multiDropdown') {
+        let formatted = q.question;
+        q.dropdowns.forEach((d, idx) => {
+          if (!d.shuffledOptions) {
+            d.shuffledOptions = [...d.options].sort(() => Math.random() - 0.5);
+          }
+          let sel = `<select id="mdrop-${idx}" class="inline-select"><option value="">— оберіть —</option>`;
+          d.shuffledOptions.forEach(o => sel += `<option value="${o}">${o}</option>`);
+          sel += `</select>`;
+          formatted = formatted.replace(`[${d.id}]`, sel);
+        });
+        body = `
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <h2>${q.title}</h2>
+            ${teacherCloseBtn}
+          </div>
+          <div class="q-text" style="line-height: 1.85;">${formatQuestionText(formatted)}</div>
+          <button class="btn btn-primary" id="submit-btn" onclick="submitMultiDropdown()">Відповісти</button>
+        `;
+      }
+      else if (q.type === 'matching') {
+     if (!q.shuffledOptions) {
+       q.shuffledOptions = [...q.allOptions].sort(() => Math.random() - 0.5);
+     }
+     body += `<table class="matching-table">`;
+     q.pairs.forEach((p, idx) => {
+       body += `<tr><td>${p.item}</td><td><select id="match-${idx}"><option value="">— оберіть відповідність —</option>`;
+       q.shuffledOptions.forEach(opt => body += `<option value="${opt}">${opt}</option>`);
+       body += `</select></td></tr>`;
+     });
+     body += `</table><button class="btn btn-primary" id="submit-btn" onclick="submitMatching()">Відповісти</button>`;
+     }
+      else if (q.type === 'slider') {
+        body += `
+          <div class="slider-box">
+            <input type="range" id="range-input" min="${q.min}" max="${q.max}" value="${q.start}" oninput="document.getElementById('slider-val').textContent = formatSliderLabel(activeQuestion, this.value)">
+            <div class="slider-value" id="slider-val">${formatSliderLabel(q, q.start)}</div>
+          </div>
+          <button class="btn btn-primary" id="submit-btn" onclick="submitSlider()">Відповісти</button>
+        `;
+      }
+      else if (q.type === 'boolean') {
+        body += `
+          <ul class="options-list" style="flex-direction: row; justify-content: center; gap: 14px;">
+            <li id="opt-0" style="width: 130px; justify-content: center;" onclick="selectSingleOption(0)">Так</li>
+            <li id="opt-1" style="width: 130px; justify-content: center;" onclick="selectSingleOption(1)">Ні</li>
+          </ul>
+          <button class="btn btn-primary" id="submit-btn" onclick="submitBoolean()">Відповісти</button>
+        `;
+      } 
+      else if (q.type === 'text') {
+        body += `
+          <input type="text" id="text-input" placeholder="Введіть відповідь..." autocomplete="off">
+          <button class="btn btn-primary" id="submit-btn" onclick="submitText()">Відповісти</button>
+        `;
+      }
+
+      body += `<div class="feedback" id="q-feedback"></div>`;
+      return body;
+    }
+
+    // =========================================================================
+    // ОБРОБНИКИ ВІДПОВІДЕЙ (2 СПРОБИ)
+    // =========================================================================
+    function selectSingleOption(idx) {
+      document.querySelectorAll('.options-list li').forEach((el, i) => el.classList.toggle('selected', i === idx));
+    }
+
+    function submitSingleChoice() {
+      const items = Array.from(document.querySelectorAll('.options-list li'));
+      const selIdx = items.findIndex(el => el.classList.contains('selected'));
+      if (selIdx === -1) return showInlineHint('Оберіть один із варіантів відповіді!');
+      const isOk = selIdx === activeQuestion.correct;
+      items[selIdx].classList.add(isOk ? 'correct-opt' : 'incorrect-opt');
+      evaluateAttempt(isOk, activeQuestion.options[selIdx]);
+    }
+
+    function toggleMultiOption(idx) {
+      const el = document.getElementById(`opt-${idx}`);
+      if (!el) return;
+      if (el.classList.contains('selected')) {
+        el.classList.remove('selected');
+      } else {
+        if (document.querySelectorAll('.options-list li.selected').length >= 2) return;
+        el.classList.add('selected');
+      }
+    }
+
+    function submitMultiChoice() {
+      const selected = [];
+      const labels = [];
+      activeQuestion.options.forEach((opt, i) => {
+        const el = document.getElementById(`opt-${i}`);
+        if (el && el.classList.contains('selected')) {
+          selected.push(i);
+          labels.push(opt);
+        }
+      });
+      if (selected.length !== 2) return showInlineHint('Потрібно обрати саме 2 варіанти!');
+      const isOk = selected.length === activeQuestion.correct.length && selected.every(v => activeQuestion.correct.includes(v));
+      selected.forEach(i => {
+        const el = document.getElementById(`opt-${i}`);
+        if (el) el.classList.add(activeQuestion.correct.includes(i) ? 'correct-opt' : 'incorrect-opt');
+      });
+      evaluateAttempt(isOk, labels.join('; '));
+    }
+
+    function submitHotspot(pinId) {
+      const pinObj = activeQuestion.pins.find(p => p.id === pinId);
+      const pinEl = document.getElementById(`pin-${pinId}`);
+      if (pinEl) pinEl.classList.add(pinObj && pinObj.correct ? 'correct-pin' : 'incorrect-pin');
+      evaluateAttempt(Boolean(pinObj && pinObj.correct), `Мітка №${pinId}`);
+    }
+
+    function selectOrdItem(el) {
+      document.querySelectorAll('.ordering-item').forEach(i => i.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function moveOrdItem(btn, dir) {
+      const item = btn.closest('.ordering-item');
+      const list = item.parentElement;
+      if (dir === -1 && item.previousElementSibling) list.insertBefore(item, item.previousElementSibling);
+      if (dir === 1 && item.nextElementSibling) list.insertBefore(item.nextElementSibling, item);
+      selectOrdItem(item);
+    }
+
+    function submitOrdering() {
+      const items = Array.from(document.querySelectorAll('.ordering-item'));
+      const curOrder = [];
+      const textArr = [];
+      items.forEach((it, idx) => {
+        curOrder.push(it.dataset.id);
+        textArr.push(`${idx + 1}. ${it.querySelector('.ord-text').textContent}`);
+        it.classList.add(it.dataset.id === activeQuestion.correctOrder[idx] ? 'correct-opt' : 'incorrect-opt');
+      });
+      const isOk = curOrder.join(',') === activeQuestion.correctOrder.join(',');
+      evaluateAttempt(isOk, textArr.join(' → '));
+    }
+
+    function submitMultiDropdown() {
+      let allOk = true;
+      const ans = [];
+      activeQuestion.dropdowns.forEach((d, idx) => {
+        const sel = document.getElementById(`mdrop-${idx}`);
+        ans.push(sel.value || '?');
+        if (sel.value === d.correct) sel.className = 'inline-select correct-input';
+        else { sel.className = 'inline-select incorrect-input'; allOk = false; }
+      });
+      evaluateAttempt(allOk, ans.join('; '));
+    }
+
+    function submitMatching() {
+      let allOk = true;
+      const ans = [];
+      activeQuestion.pairs.forEach((p, idx) => {
+        const sel = document.getElementById(`match-${idx}`);
+        ans.push(`${p.item}: ${sel.value || '?'}`);
+        if (sel.value === p.correct) sel.className = 'correct-input';
+        else { sel.className = 'incorrect-input'; allOk = false; }
+      });
+      evaluateAttempt(allOk, ans.join('; '));
+    }
+
+    function submitSlider() {
+      const val = parseInt(document.getElementById('range-input').value, 10);
+      evaluateAttempt(val === activeQuestion.correct, formatSliderLabel(activeQuestion, val));
+    }
+
+    function submitBoolean() {
+      const items = Array.from(document.querySelectorAll('.options-list li'));
+      const selIdx = items.findIndex(el => el.classList.contains('selected'));
+      if (selIdx === -1) return showInlineHint('Оберіть «Так» або «Ні»!');
+      const val = selIdx === 0 ? 'Так' : 'Ні';
+      const isOk = val === activeQuestion.correct;
+      items[selIdx].classList.add(isOk ? 'correct-opt' : 'incorrect-opt');
+      evaluateAttempt(isOk, val);
+    }
+
+    function submitText() {
+      const inp = document.getElementById('text-input');
+      const val = inp.value.trim();
+      const isOk = val.toLowerCase() === activeQuestion.correct.toLowerCase();
+      inp.className = isOk ? 'correct-input' : 'incorrect-input';
+      evaluateAttempt(isOk, val || '(порожньо)');
+    }
+
+    function showInlineHint(msg) {
+      const fb = document.getElementById('q-feedback');
+      if (fb) { fb.className = 'feedback incorrect'; fb.textContent = msg; }
+    }
+
+    function evaluateAttempt(isCorrect, userAnswerText) {
+      currentAttempts++;
+      activeQuestion.userAnswer = userAnswerText;
+
+      const fb = document.getElementById('q-feedback');
+      const btn = document.getElementById('submit-btn');
+      const hsFb = document.getElementById('hotspot-fb');
+      const isZoomed = document.getElementById('hotspot-container')?.classList.contains('zoom-mode');
+
+      if (isCorrect) {
+        if (isZoomed && hsFb) { hsFb.className = 'hotspot-feedback-overlay correct'; hsFb.textContent = '✓ Правильно!'; }
+        else if (fb) { fb.className = 'feedback correct'; fb.textContent = '✓ Правильно!'; }
+
+        if (btn) { btn.disabled = true; btn.textContent = 'Завдання виконано'; }
+
+        activeQuestion.status = 'correct';
+        if (currentAttempts === 1) activeQuestion.firstAttempt = true;
+
+        finalizeQuestionAnswer('correct-marker', 1300);
+      } else {
+        if (currentAttempts === 1) {
+          if (isZoomed && hsFb) { hsFb.className = 'hotspot-feedback-overlay incorrect'; hsFb.textContent = '✗ Неправильно. Спробуйте ще раз!'; }
+          else if (fb) { fb.className = 'feedback incorrect'; fb.textContent = '✗ Неправильно. Спробуйте ще раз!'; }
+
+          setTimeout(() => {
+            document.querySelectorAll('.options-list li, .ordering-item').forEach(el => el.classList.remove('selected', 'incorrect-opt', 'correct-opt'));
+            document.querySelectorAll('.pin-marker').forEach(el => el.classList.remove('incorrect-pin', 'correct-pin'));
+            document.querySelectorAll('select').forEach(el => el.classList.remove('incorrect-input', 'correct-input'));
+            if (hsFb) hsFb.className = 'hotspot-feedback-overlay';
+            if (fb) { fb.textContent = ''; fb.className = 'feedback'; }
+          }, 1100);
+        } else {
+          const msg = `✗ Неправильно! Правильна відповідь: ${activeQuestion.correctText}`;
+          if (isZoomed && hsFb) { hsFb.className = 'hotspot-feedback-overlay incorrect'; hsFb.textContent = msg; }
+          else if (fb) { fb.className = 'feedback incorrect'; fb.textContent = msg; }
+
+          if (btn) { btn.disabled = true; btn.textContent = 'Завдання виконано'; }
+          activeQuestion.status = 'incorrect';
+
+          if (activeQuestion.type === 'choice') {
+            document.getElementById(`opt-${activeQuestion.correct}`)?.classList.add('correct-opt');
+          } else if (activeQuestion.type === 'multiChoice') {
+            activeQuestion.correct.forEach(i => document.getElementById(`opt-${i}`)?.classList.add('correct-opt'));
+          } else if (activeQuestion.type === 'hotspot') {
+            const corrPin = activeQuestion.pins.find(p => p.correct);
+            if (corrPin) document.getElementById(`pin-${corrPin.id}`)?.classList.add('correct-pin');
+          }
+
+          const delay = ['matching', 'ordering', 'multiChoice', 'multiDropdown'].includes(activeQuestion.type) ? 3000 : 2300;
+          finalizeQuestionAnswer('incorrect-marker', delay);
+        }
+      }
+    }
+
+    function finalizeQuestionAnswer(markerClass) {
+      saveProgress();
+      renderNavTabs();
+      updateTopStatusBadges();
+
+      const btn = document.getElementById('submit-btn');
+
+      if (activeContext === 'video') {
+        const marker = document.getElementById(`marker-${activeQuestion.uid}`);
+        if (marker) {
+          marker.classList.remove('correct-marker', 'incorrect-marker');
+          marker.classList.add(markerClass);
+        }
+
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.add('btn-next-step');
+          btn.textContent = 'Продовжити перегляд ▶';
+          btn.onclick = () => closeVideoQuizOverlay();
+        } else {
+          const fb = document.getElementById('q-feedback');
+          if (fb && !document.getElementById('next-step-btn')) {
+            fb.insertAdjacentHTML('afterend', `<button type="button" class="btn btn-primary btn-next-step" id="next-step-btn" style="margin-top: 8px;" onclick="closeVideoQuizOverlay()">Продовжити перегляд ▶</button>`);
+          }
+        }
+      } else {
+        const isLast = currentFinalIndex + 1 >= finalQuestions.length;
+        const nextLabel = isLast ? 'Завершити тест і переглянути підсумки' : 'Наступне завдання →';
+        const goNext = () => {
+          toggleHotspotZoom(false);
+          if (!isLast) {
+            currentFinalIndex++;
+            saveProgress();
+            renderFinalTestSection();
+          } else {
+            renderFinalTestSection();
+            showFinalSummaryModal();
+          }
+        };
+
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.add('btn-next-step');
+          btn.textContent = nextLabel;
+          btn.onclick = goNext;
+        } else {
+          const fb = document.getElementById('q-feedback');
+          if (fb && !document.getElementById('next-step-btn')) {
+            const nextBtn = document.createElement('button');
+            nextBtn.type = 'button';
+            nextBtn.className = 'btn btn-primary btn-next-step';
+            nextBtn.id = 'next-step-btn';
+            nextBtn.style.marginTop = '8px';
+            nextBtn.textContent = nextLabel;
+            nextBtn.onclick = goNext;
+            fb.insertAdjacentElement('afterend', nextBtn);
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // БЛОК 4: ПІДСУМКОВИЙ ТЕСТ 
+    // =========================================================================
+    function renderFinalTestSection() {
+      const dotsBox = document.getElementById('final-dots');
+      const bodyBox = document.getElementById('final-quiz-body');
+      dotsBox.innerHTML = '';
+
+      finalQuestions.forEach((q, idx) => {
+        const dot = document.createElement('div');
+        let cls = 'final-dot';
+        if (idx === currentFinalIndex) cls += ' current';
+        if (q.status === 'correct') cls += ' correct';
+        else if (q.status === 'incorrect') cls += ' incorrect';
+        if (teacherMode || q.status !== null) cls += ' clickable';
+
+        dot.className = cls;
+        dot.textContent = idx + 1;
+        dot.setAttribute('data-tip', `Завдання ${idx + 1}: ${q.title}`);
+        dot.onclick = () => {
+          if (teacherMode || q.status !== null) {
+            currentFinalIndex = idx;
+            renderFinalTestSection();
+          }
+        };
+        dotsBox.appendChild(dot);
+      });
+
+      const q = finalQuestions[currentFinalIndex];
+      if (!q) return;
+
+      activeContext = 'final';
+      activeQuestion = q;
+      currentAttempts = 0;
+
+      if (q.status !== null && !teacherMode) {
+        const isOk = q.status === 'correct';
+        bodyBox.innerHTML = `
+          <div class="quiz-card" style="padding: 8px 0;">
+            <h2>${q.title}</h2>
+            <p class="q-text">${q.question}</p>
+            <div class="disclaimer-note" style="border-left-color: ${isOk ? 'var(--correct-border)' : 'var(--wrong-border)'};">
+              <div><strong>Ваша відповідь:</strong> <span style="color: ${isOk ? 'var(--correct-border)' : 'var(--wrong-border)'}; font-weight: 700;">${q.userAnswer || '—'}</span></div>
+              <div style="margin-top: 4px;"><strong>Правильна відповідь:</strong> <span style="color: var(--correct-border); font-weight: 700;">${q.correctText}</span></div>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              ${currentFinalIndex + 1 < finalQuestions.length
+                ? `<button class="btn btn-primary" onclick="currentFinalIndex++; renderFinalTestSection();">Наступне завдання →</button>`
+                : `<button class="btn btn-primary" onclick="showFinalSummaryModal()">Переглянути загальний результат</button>`}
+            </div>
+          </div>
+        `;
+      } else {
+        bodyBox.innerHTML = `<div class="quiz-card" style="padding: 8px 0;">${buildQuestionHTML(q)}</div>`;
+      }
+    }
+
+    // =========================================================================
+    // ФІНАЛЬНИЙ ЕКРАН ІЗ РОЗБИВКОЮ РЕЗУЛЬТАТУ ПО ВСІХ 4 БЛОКАХ
+    // =========================================================================
+    function showFinalSummaryModal() {
+      const grid = document.getElementById('summary-grid');
+      const totalBanner = document.getElementById('summary-total-banner');
+      grid.innerHTML = '';
+
+      let grandCorrect = 0;
+      let grandFirst = 0;
+      let grandTotal = 0;
+
+      [1, 2, 3].forEach(vNum => {
+        videosMeta[vNum].endTriggered = false;
+        const qs = videoQuestions[vNum];
+        const corr = qs.filter(q => q.status === 'correct').length;
+        const first = qs.filter(q => q.firstAttempt).length;
+        const pct = qs.length > 0 ? Math.round((corr / qs.length) * 100) : 0;
+
+        grandCorrect += corr;
+        grandFirst += first;
+        grandTotal += qs.length;
+
+        grid.innerHTML += `
+          <div class="summary-box">
+            <div class="summary-box-title">Відео ${vNum}</div>
+            <div style="font-size: 0.85rem; font-weight: 600; margin-bottom: 6px;">${videosMeta[vNum].title}</div>
+            <div class="summary-box-val">${corr} з ${qs.length} (${pct}%)</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">З першої спроби: ${first}</div>
+          </div>
+        `;
+      });
+
+      const fCorr = finalQuestions.filter(q => q.status === 'correct').length;
+      const fFirst = finalQuestions.filter(q => q.firstAttempt).length;
+      const fPct = finalQuestions.length > 0 ? Math.round((fCorr / finalQuestions.length) * 100) : 0;
+
+      grandCorrect += fCorr;
+      grandFirst += fFirst;
+      grandTotal += finalQuestions.length;
+
+      grid.innerHTML += `
+        <div class="summary-box">
+          <div class="summary-box-title">Блок 4 • Контроль</div>
+          <div style="font-size: 0.85rem; font-weight: 600; margin-bottom: 6px;">Підсумковий тест</div>
+          <div class="summary-box-val">${fCorr} з ${finalQuestions.length} (${fPct}%)</div>
+          <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">З першої спроби: ${fFirst}</div>
+        </div>
+      `;
+
+      const totalPct = grandTotal > 0 ? Math.round((grandCorrect / grandTotal) * 100) : 0;
+      const firstPct = grandTotal > 0 ? Math.round((grandFirst / grandTotal) * 100) : 0;
+
+      totalBanner.innerHTML = `
+        <div style="font-size: 1.15rem; font-weight: 700; color: var(--text-main);">
+          Загальний результат: <span style="color: var(--correct-border);">${grandCorrect} з ${grandTotal} (${totalPct}%)</span>
+        </div>
+        <div style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px;">
+          Виконано правильно з першої спроби: <strong>${grandFirst} з ${grandTotal} (${firstPct}%)</strong>
+        </div>
+      `;
+
+      document.getElementById('summary-modal').classList.add('active');
+    }
+
+    // =========================================================================
+    // РЕЖИМ ВЧИТЕЛЯ (ПЕРЕВІРКА ПАРОЛЯ НА СЕРВЕРІ GOOGLE APPS SCRIPT)
+    // =========================================================================
+    function handleTeacherButtonClick() {
+      if (teacherMode) {
+        teacherMode = false;
+        document.getElementById('teacher-mode-btn').classList.remove('active');
+        document.getElementById('teacher-btn-label').textContent = 'Режим вчителя';
+        renderNavTabs();
+        if ([1, 2, 3].includes(activeTab)) renderTimelineMarkers(activeTab);
+        else switchTab(1);
+        return;
+      }
+      document.getElementById('teacher-pass-input').value = '';
+      document.getElementById('teacher-error').textContent = '';
+      document.getElementById('teacher-modal').classList.add('active');
+      setTimeout(() => document.getElementById('teacher-pass-input').focus(), 80);
+    }
+
+    async function verifyTeacherPassword() {
+      const inp = document.getElementById('teacher-pass-input');
+      const errBox = document.getElementById('teacher-error');
+      const btn = document.getElementById('teacher-submit-btn');
+      const val = inp.value.trim();
+
+      if (!val) {
+        errBox.textContent = 'Введіть пароль!';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Перевірка...';
+      errBox.textContent = '';
+
+      try {
+        const resp = await fetch(`${SCRIPT_URL}?action=verifyTeacher&password=${encodeURIComponent(val)}`);
+        const res = await resp.json();
+        if (res.valid) {
+          teacherMode = true;
+          document.getElementById('teacher-mode-btn').classList.add('active');
+          document.getElementById('teacher-btn-label').textContent = 'Режим вчителя (активний)';
+          closeModal('teacher-modal');
+          renderNavTabs();
+          if ([1, 2, 3].includes(activeTab)) renderTimelineMarkers(activeTab);
+          else renderFinalTestSection();
+        } else {
+          errBox.textContent = 'Невірний пароль!';
+        }
+      } catch (e) {
+        errBox.textContent = 'Помилка з’єднання зі скриптом.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Увійти';
+      }
+    }
+
+    // =========================================================================
+    // ПОВНОЕКРАННИЙ РЕЖИМ (КОРЕКТНИЙ ВХІД І ВИХІД ДЛЯ ОБОХ КНОПОК)
+    // =========================================================================
+    const ENTER_FS_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>`;
+    const EXIT_FS_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6m10-10h-6V4m0 6 7-7M3 21l7-7"/></svg>`;
+
+    function getFullscreenElement() {
+      return document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement;
+    }
+
+    function exitAnyFullscreen() {
+      const fn = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
+      if (fn) fn.call(document).catch(() => {});
+    }
+
+    function requestElFullscreen(el) {
+      const fn = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+      if (fn) fn.call(el).catch(() => {});
+    }
+
+    function togglePageFullscreen() {
+      if (getFullscreenElement()) {
+        exitAnyFullscreen();
+      } else {
+        requestElFullscreen(document.documentElement);
+      }
+    }
+
+    function toggleVideoFullscreen() {
+      if (getFullscreenElement()) {
+        exitAnyFullscreen();
+      } else {
+        requestElFullscreen(document.getElementById('video-stage'));
+      }
+    }
+
+    function syncFullscreenButtons() {
+      const isFs = Boolean(getFullscreenElement());
+      const topBtn = document.getElementById('top-fs-btn');
+      const vidBtn = document.getElementById('video-fs-btn');
+
+      if (topBtn) {
+        topBtn.innerHTML = isFs ? EXIT_FS_SVG : ENTER_FS_SVG;
+        topBtn.setAttribute('data-tip', isFs ? 'Вийти з повноекранного режиму' : 'На весь екран');
+      }
+      if (vidBtn) {
+        vidBtn.innerHTML = isFs ? EXIT_FS_SVG : ENTER_FS_SVG;
+        vidBtn.setAttribute('data-tip', isFs ? 'Згорнути відео' : 'Відео на весь екран');
+      }
+    }
+
+    document.addEventListener('fullscreenchange', syncFullscreenButtons);
+    document.addEventListener('webkitfullscreenchange', syncFullscreenButtons);
+
+    // =========================================================================
+    // ZOOM ЗОБРАЖЕНЬ HOTSPOT, ЗВУК, СТИЛЬОВІ ПІДКАЗКИ
+    // =========================================================================
+    function toggleHotspotZoom(force) {
+      const container = document.getElementById('hotspot-container');
+      const backdrop = document.getElementById('zoom-backdrop');
+      const btn = document.getElementById('zoom-btn');
+      if (!container) return;
+
+      const shouldZoom = force !== undefined ? force : !container.classList.contains('zoom-mode');
+      container.classList.toggle('zoom-mode', shouldZoom);
+      if (backdrop) backdrop.classList.toggle('active', shouldZoom);
+      if (btn) btn.textContent = shouldZoom ? '✕ Зменшити зображення' : '🔍 Збільшити зображення';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function playDenySound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(140, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(75, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.16, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.18);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.18);
+      } catch (e) {}
+    }
+
+    // Стилізовані браузерні підказки
+    const tooltipEl = document.getElementById('custom-tooltip');
+    document.addEventListener('mouseover', e => {
+      const target = e.target.closest('[data-tip]');
+      if (!target) {
+        tooltipEl.classList.remove('visible');
+        return;
+      }
+      const lockSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" style="vertical-align: -2px; margin-right: 4px;"><rect x="4" y="11" width="16" height="10" rx="2.5" fill="#B89F5D" stroke="#F7F4D5" stroke-width="1.6"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#F7F4D5" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.5" fill="#0A3323"/></svg>`;
+      const rawTip = target.getAttribute('data-tip');
+      tooltipEl.innerHTML = rawTip.replace(/🔒\s*/g, lockSvg);
+      tooltipEl.classList.add('visible');
+    });
+
+    document.addEventListener('mousemove', e => {
+      if (!tooltipEl.classList.contains('visible')) return;
+      const pad = 12;
+      let left = e.clientX + 12;
+      let top = e.clientY + 16;
+      const rect = tooltipEl.getBoundingClientRect();
+      if (left + rect.width > window.innerWidth - pad) left = e.clientX - rect.width - 12;
+      if (top + rect.height > window.innerHeight - pad) top = e.clientY - rect.height - 12;
+      tooltipEl.style.left = `${Math.max(pad, left)}px`;
+      tooltipEl.style.top = `${Math.max(pad, top)}px`;
+    });
+
+    document.addEventListener('mouseout', e => {
+      if (e.target.closest('[data-tip]')) tooltipEl.classList.remove('visible');
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        const isZoomed = document.getElementById('hotspot-container')?.classList.contains('zoom-mode');
+        if (isZoomed) {
+          toggleHotspotZoom(false);
+        } else if (teacherMode && document.getElementById('video-quiz-overlay')?.classList.contains('active')) {
+          closeVideoQuizOverlay();
+        }
+      }
+    });
+
+    // Запуск
+    loadAllDataFromScript();
+  </script>
+</body>
+</html>
