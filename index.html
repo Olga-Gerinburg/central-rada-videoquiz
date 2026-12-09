@@ -1264,7 +1264,7 @@
           } else if (qType === 'hotspot') {
             base.pins = Array.isArray(parsedParams) ? parsedParams : [];
             base.correct = parseInt(rawCorrect, 10) || 1;
-            base.correctText = `Мітка №${base.correct}`;
+            base.correctText = base.explanation ? base.explanation : `Мітка №${base.correct}`;
           } else if (qType === 'ordering') {
             base.items = Array.isArray(parsedParams) ? parsedParams : [];
             base.correctOrder = rawCorrect.split(',').map(s => s.trim());
@@ -2234,10 +2234,17 @@
             if (hsFb) hsFb.className = 'hotspot-feedback-overlay';
             if (fb) { fb.textContent = ''; fb.className = 'feedback'; }
           }, 1100);
-        } else {
-          const msg = `✗ Неправильно! Правильна відповідь: ${activeQuestion.correctText}`;
-          if (isZoomed && hsFb) { hsFb.className = 'hotspot-feedback-overlay incorrect'; hsFb.textContent = msg; }
-          else if (fb) { fb.className = 'feedback incorrect'; fb.textContent = msg; }
+        
+          } else {
+          const hasSeparateExpl = activeQuestion.explanation && activeQuestion.explanation !== activeQuestion.correctText;
+          if (isZoomed && hsFb) {
+            hsFb.className = 'hotspot-feedback-overlay incorrect';
+            hsFb.textContent = `✗ Неправильно! Правильна відповідь: ${activeQuestion.correctText}`;
+          } else if (fb) {
+            fb.className = 'feedback incorrect';
+            fb.innerHTML = `✗ Неправильно! Правильна відповідь: ${activeQuestion.correctText}`
+              + (hasSeparateExpl ? `<div style="margin-top: 6px; font-weight: 500; color: var(--text-main);">💡 <strong>Пояснення:</strong> ${activeQuestion.explanation}</div>` : '');
+          }
 
           if (btn) { btn.disabled = true; btn.textContent = 'Завдання виконано'; }
           activeQuestion.status = 'incorrect';
