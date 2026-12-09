@@ -482,46 +482,7 @@
       transition: opacity 0.25s ease, visibility 0.25s ease;
     }
     .overlay-screen.active { opacity: 1; visibility: visible; }
-    .overlay-screen.peeking-frame {
-      background: transparent !important;
-      backdrop-filter: none !important;
-      align-items: flex-end;
-      padding-bottom: 18px;      
-    }
-    .overlay-screen.peeking-frame .quiz-card {
-      pointer-events: auto;
-      max-width: 340px;
-      padding: 10px 16px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
-    }
-    .overlay-screen.peeking-frame .quiz-card > *:not(.peek-restore-bar) {
-      display: none !important;
-    }
-    .peek-restore-bar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--text-main);
-    }
-    .overlay-screen.peeking-frame .peek-restore-bar {
-      display: flex;
-    }
-    .peek-btn {
-      background: var(--badge-brass);
-      color: var(--text-main);
-      border: 1px solid var(--gold-border);
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .peek-btn:hover { background: #e4d6a3; }
-
+    
     /* Картка всередині відео або підсумкового блоку */
     .quiz-card {
       padding: 22px 26px;
@@ -583,8 +544,8 @@
       font-weight: 500;
       transition: all 0.18s ease;
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
+      align-items: center;
+      gap: 12px;
     }
     .options-list li:hover { background: var(--bg-option-hover); border-color: var(--bg-page); }
     .options-list li.selected {
@@ -606,6 +567,7 @@
       font-weight: 700;
     }
     .opt-letter {
+      width: 26px;
       min-width: 26px;
       height: 26px;
       border-radius: 6px;
@@ -1180,6 +1142,7 @@
     let players = { 1: null, 2: null, 3: null };
     let playersReady = { 1: false, 2: false, 3: false };
     let maxTimeWatched = { 1: 0, 2: 0, 3: 0 };
+    let lastVideoTime = { 1: 0, 2: 0, 3: 0 };
     let playbackRate = 1;
     let activeTab = 1; // 1, 2, 3 — відео; 4 — підсумковий тест
     let checkTimer = null;
@@ -1425,9 +1388,11 @@
     function confirmResetAll() {
       localStorage.removeItem(STORAGE_KEY);
       maxTimeWatched = { 1: 0, 2: 0, 3: 0 };
+      lastVideoTime = { 1: 0, 2: 0, 3: 0 };
       currentFinalIndex = 0;
 
       [1, 2, 3].forEach(vNum => {
+        videosMeta[vNum].endTriggered = false;
         videoQuestions[vNum].forEach(q => {
           q.triggered = false;
           q.status = null;
@@ -1560,6 +1525,15 @@
       }
 
       const qs = videoQuestions[vNum];
+
+      // Якщо вчитель перемотав відео вперед по шкалі YouTube — не відкривати пропущені попередні запитання
+      if (teacherMode && cur - lastVideoTime[vNum] > 4) {
+        qs.forEach(item => {
+          if (item.time < cur - 1.5) item.triggered = true;
+        });
+      }
+      lastVideoTime[vNum] = cur;
+
       for (let q of qs) {
         if (!q.triggered && cur >= q.time) {
           q.triggered = true;
@@ -1569,9 +1543,9 @@
           break;
         }
       }
+
       const endSec = videosMeta[vNum].endSec;
-      const allQsDone = qs.length > 0 && qs.every(q => q.status !== null);
-      if (endSec && !videosMeta[vNum].endTriggered && allQsDone && cur >= endSec) {
+      if (endSec && !videosMeta[vNum].endTriggered && cur >= endSec) {
         videosMeta[vNum].endTriggered = true;
         p.pauseVideo();
         renderTimelineMarkers(vNum);
@@ -1795,11 +1769,14 @@
       const correctCount = qs.filter(q => q.status === 'correct').length;
 
       // Знаходимо наступне незавершене відео або підсумковий тест
-      const unfinishedVideo = [1, 2, 3].find(v => videoQuestions[v].some(q => q.status === null));
+      const unfinishedVideo = [1, 2, 3].find(v => v !== vNum && videoQuestions[v].some(q => q.status === null));
       let nextTab = 4;
       let nextLabel = 'Перейти до підсумкового тесту →';
 
-      if (unfinishedVideo) {
+      if (teacherMode) {
+        nextTab = vNum < 3 ? vNum + 1 : 4;
+        nextLabel = vNum < 3 ? `Перейти до Відео ${vNum + 1} →` : 'Перейти до підсумкового тесту →';
+      } else if (unfinishedVideo) {
         nextTab = unfinishedVideo;
         nextLabel = `Перейти до Відео ${unfinishedVideo} →`;
       }
@@ -1853,13 +1830,22 @@
         }
         prevPct = pct;
 
-        const statusLabel = q.status === 'correct' ? '✓ Виконано правильно' : (q.status === 'incorrect' ? '✗ Виконано з помилкою' : (teacherMode ? '🔑 Режим вчителя: відкрити' : '🔒 Недоступно до перегляду'));
+        const statusLabel = q.status === 'correct' ? '✓ Виконано правильно' : (q.status === 'incorrect' ? '✗ Виконано з помилкою' : (teacherMode ? '🔑 Режим вчителя: відкрито' : '🔒 Недоступно до перегляду'));
         marker.setAttribute('data-tip', `${q.title} [${formatSec(q.time)}] — ${statusLabel}`);
 
         marker.onclick = (e) => {
           e.stopPropagation();
           if (teacherMode) {
-            if (p && playersReady[vNum]) p.pauseVideo();
+            qs.forEach(item => {
+              if (item.time <= q.time) item.triggered = true;
+            });
+            lastVideoTime[vNum] = q.time;
+            maxTimeWatched[vNum] = Math.max(maxTimeWatched[vNum], q.time);
+            saveProgress();
+            if (p && playersReady[vNum]) {
+              p.seekTo(q.time, true);
+              p.pauseVideo();
+            }
             document.getElementById('video-start-overlay').classList.remove('active');
             openVideoQuestion(q);
           } else if (q.status !== null) {
@@ -1934,18 +1920,10 @@
       document.getElementById('video-quiz-overlay').classList.add('active');
     }
 
-    function togglePeekVideoFrame(isPeeking) {
-      const overlay = document.getElementById('video-quiz-overlay');
-      if (overlay) overlay.classList.toggle('peeking-frame', isPeeking);
-    }
-
-    function closeVideoQuizOverlay() {
+    function closeVideoQuizOverlay(resumePlayback = true) {
       toggleHotspotZoom(false);
-      const overlay = document.getElementById('video-quiz-overlay');
-      if (overlay) {
-        overlay.classList.remove('active', 'peeking-frame');
-      }
-      if ([1, 2, 3].includes(activeTab) && players[activeTab] && playersReady[activeTab]) {
+      document.getElementById('video-quiz-overlay').classList.remove('active');
+      if (resumePlayback && [1, 2, 3].includes(activeTab) && players[activeTab] && playersReady[activeTab]) {
         players[activeTab].playVideo();
       }
     }
@@ -1972,20 +1950,13 @@
 
     function buildQuestionHTML(q) {
       const letters = ['А', 'Б', 'В', 'Г'];
-      const peekBtn = (activeContext === 'video')
-        ? `<button type="button" class="peek-btn" onclick="togglePeekVideoFrame(true)" data-tip="Тимчасово згорнути картку, щоб роздивитися стоп-кадр відео">👁 Кадр відео</button>`
-        : '';
       const teacherCloseBtn = (teacherMode && activeContext === 'video')
-        ? `<button type="button" class="btn btn-outline" style="padding: 5px 12px; font-size: 0.82rem;" onclick="closeVideoQuizOverlay()" data-tip="Закрити перегляд завдання (режим вчителя)">✕ Закрити</button>`
-        : '';
-      const peekRestoreBar = (activeContext === 'video')
-        ? `<div class="peek-restore-bar"><span>Відео на паузі</span><button type="button" class="peek-btn" onclick="togglePeekVideoFrame(false)">Повернутися до питання</button></div>`
+        ? `<button type="button" class="btn btn-outline" style="padding: 5px 12px; font-size: 0.82rem;" onclick="closeVideoQuizOverlay(true)" data-tip="Закрити завдання і продовжити перегляд">✕ Закрити</button>`
         : '';
       let body = `
-        ${peekRestoreBar}
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
           <h2>${q.title}</h2>
-          <div style="display: flex; align-items: center; gap: 6px;">${peekBtn}${teacherCloseBtn}</div>
+          ${teacherCloseBtn}
         </div>
         <div class="q-text">${formatQuestionText(q.question)}</div>
       `;
@@ -2645,7 +2616,7 @@
         if (isZoomed) {
           toggleHotspotZoom(false);
         } else if (teacherMode && document.getElementById('video-quiz-overlay')?.classList.contains('active')) {
-          closeVideoQuizOverlay();
+          closeVideoQuizOverlay(true);
         }
       }
     });
