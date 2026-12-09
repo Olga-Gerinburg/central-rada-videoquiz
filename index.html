@@ -1660,9 +1660,12 @@
         });
 
         document.getElementById('video-quiz-overlay').classList.remove('active');
+        document.getElementById('video-quiz-card').innerHTML = '';
         renderTimelineMarkers(tabNum);
         showVideoStartScreen(tabNum);
       } else {
+        document.getElementById('video-quiz-overlay').classList.remove('active');
+        document.getElementById('video-quiz-card').innerHTML = '';
         videoStage.style.display = 'none';
         finalSection.style.display = 'flex';
         speedControls.style.display = 'none';
@@ -1923,6 +1926,7 @@
     function closeVideoQuizOverlay(resumePlayback = true) {
       toggleHotspotZoom(false);
       document.getElementById('video-quiz-overlay').classList.remove('active');
+      document.getElementById('video-quiz-card').innerHTML = '';
       if (resumePlayback && [1, 2, 3].includes(activeTab) && players[activeTab] && playersReady[activeTab]) {
         players[activeTab].playVideo();
       }
